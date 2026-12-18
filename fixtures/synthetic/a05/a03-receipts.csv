@@ -1,0 +1,4 @@
+receipt_id,contract_id,amount,paid_day
+R1,C01,20.00,2026-06-05
+R2,C01,30.00,2026-06-20
+R3,C02,10.00,2026-07-10

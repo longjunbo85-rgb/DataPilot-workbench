@@ -1,0 +1,13 @@
+.dp-query-shelf { border: 1px solid var(--border-default); border-radius: 8px; padding: 9px 12px; min-width: 0; }
+.dp-query-shelf summary { cursor: pointer; font-weight: 600; line-height: 1.7; }
+.dp-query-shelf p, .dp-query-shelf [role=status] { color: var(--text-secondary); font-size: 12px; }
+.dp-query-shelf p { margin: 8px 0; }
+.dp-query-shelf-row { display: grid; align-items: center; grid-template-columns: 72px minmax(0,1fr) auto; gap: 8px; margin-bottom: 8px; }
+.dp-query-shelf-row .input { min-width: 0; width: 100%; }
+@media (max-width: 480px) { .dp-query-shelf-row { grid-template-columns: minmax(0,1fr) auto; } .dp-query-shelf-row label { grid-column: 1 / -1; } }
+
+.dp-query-impact { margin: 8px 0 10px; padding: 10px 12px; border-inline-start: 3px solid var(--border-default); overflow-wrap: anywhere; }
+.dp-query-impact pre { max-height: 10rem; overflow: auto; white-space: pre-wrap; }
+.dp-query-impact summary, .dp-query-review { font-size: 13px; }
+.dp-query-review { display: flex; gap: .5rem; align-items: center; margin-top: .5rem; }
+.dp-query-shelf > [role=status] { margin-inline-start: .5rem; }

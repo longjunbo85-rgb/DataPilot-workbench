@@ -1,0 +1,18 @@
+.a05 .pa-plan-body,.a05 .pa-plan-card,.a05-editor,.a05-results {
+  display:grid; grid-template-columns:minmax(0,1fr); min-width:0; gap:8px;
+}
+.a05 pre,.a05 .a05-editor textarea {
+  box-sizing:border-box; margin:0; padding:9px; max-width:100%; width:100%;
+  background:var(--bg-surface); color:var(--text-primary); border-radius:var(--radius-md);
+  white-space:pre-wrap; overflow-wrap:anywhere; font:11.5px/1.6 Consolas,monospace;
+}
+.a05 .a05-editor textarea { min-height:145px; resize:vertical; margin-top:5px; }
+.a05 .pa-buttons { margin:0; }
+.a05 .a05-results section,.a05 .a05-impact {
+  display:grid; gap:5px; padding:9px; border-radius:var(--radius-md);
+  background:var(--bg-surface); font-size:11.5px;
+}
+.a05 .a05-impact strong { color:var(--accent-text); }
+.a05 .a05-diff { color:var(--warning-text); }
+.a05 ol { margin-top:6px; }
+.a05 .btn { min-height:28px; height:auto; padding-block:5px; }

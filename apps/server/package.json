@@ -1,0 +1,29 @@
+{
+  "name": "@datapilot/server",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/index.js",
+    "db:migrate": "tsx src/cli/migrate.ts"
+  },
+  "dependencies": {
+    "@datapilot/contracts": "*",
+    "@datapilot/ingest": "*",
+    "@fastify/static": "^11.0.0",
+    "adm-zip": "^0.6.1",
+    "ajv": "^8.17.1",
+    "fastify": "^5.12.9",
+    "pino": "^10.4.0",
+    "@datapilot/quality": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3"
+  }
+}

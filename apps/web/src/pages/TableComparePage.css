@@ -1,0 +1,22 @@
+.p03-page{max-width:1080px;width:100%;margin-inline:auto;display:grid;gap:18px;min-width:0;align-content:start;color:var(--text-primary)}
+.p03-heading>a{color:var(--accent-text);font-size:13px}.p03-heading h1{font-size:clamp(26px,3vw,36px);line-height:1.22;letter-spacing:-.035em;margin:0}
+.p03-heading,.p03-card,.p03-well,.p03-evidence-side{min-width:0}.p03-page p,.p03-page a,.p03-page summary,.p03-page li,.p03-page h2,.p03-page h3,.p03-page h4,.p03-page td,.p03-page th{overflow-wrap:anywhere}
+.p03-page p{font-size:14px;line-height:1.65;color:var(--text-secondary);margin:8px 0}.p03-page .p03-kicker{color:var(--accent-text);font-size:12px;font-weight:650;letter-spacing:.035em;margin:2px 0 5px}
+.p03-section-head,.p03-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.p03-section-head{justify-content:space-between}.p03-heading>.p03-section-head{margin-top:16px}.p03-actions{padding-top:12px}
+.p03-card{background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-xl);padding:clamp(16px,2.4vw,26px)}
+.p03-card h2,.p03-card h3,.p03-card h4{color:var(--text-primary);margin:0}.p03-card h2{font-size:21px}.p03-card h3{font-size:16px;margin-top:14px}.p03-card h3 small{margin-inline-start:8px;color:var(--text-secondary);font-size:12px;font-weight:400;line-height:1.4}
+.p03-card fieldset{border:0;min-width:0;padding:0;margin:0}.p03-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+.p03-columns,.p03-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.p03-pair{grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end}
+.p03-well,.p03-evidence-side{padding:14px;background:var(--bg-subtle);border-radius:var(--radius-md);border:1px solid var(--border-subtle)}.p03-well>h3,.p03-evidence-side>h4{margin:0}
+.p03-page label{color:var(--text-primary);font-size:13px;font-weight:600;line-height:1.6}.p03-well label,.p03-pair label{display:grid;gap:3px;margin-top:8px;min-width:0}
+.p03-page select,.p03-page input:not([type=checkbox]){color:var(--text-primary);background:var(--bg-surface);border:1px solid var(--border-strong);border-radius:var(--radius-md);padding:6px 9px;min-height:36px;max-width:100%;min-width:0;font:inherit}.p03-page select:disabled{color:var(--text-secondary)}
+.p03-page .p03-check{display:flex;gap:8px;align-items:flex-start;padding:8px 0}.p03-check input{flex:none;width:16px;height:16px;margin-top:2px}
+.p03-page summary{cursor:pointer;color:var(--accent-text);padding:7px 0;font-size:13px}.p03-page .p03-note{background:var(--accent-soft);color:var(--accent-text);border-left:3px solid var(--accent);padding:8px 12px;margin:8px 0}
+.p03-totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.p03-totals>div{background:var(--bg-inset);border-radius:var(--radius-md);padding:12px}.p03-totals span{font-size:12px;color:var(--text-secondary)}.p03-totals strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}.p03-totals p{font-size:12px;margin:0}
+.p03-count-table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}.p03-count-table caption{text-align:start;color:var(--text-secondary);font-size:12px;padding:10px 0}.p03-count-table :is(th,td){padding:7px 5px;border-bottom:1px solid var(--border-subtle);text-align:right;font-variant-numeric:tabular-nums}.p03-count-table th:first-child{text-align:left;width:48%}.p03-count-table tbody th{font-weight:500}
+.p03-count-table+.p03-section-head{margin-top:18px}.p03-group{border-bottom:1px solid var(--border-subtle)}.p03-group summary span{font-weight:650}.p03-group summary small{color:var(--text-secondary)}.p03-row{padding-block:6px;border-top:1px solid var(--border-subtle)}.p03-row dl{margin:0}.p03-row dd,.p03-row dt,.p03-row code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:0}.p03-row dt{color:var(--text-secondary)}.p03-row dd{margin:0 0 3px}
+.p03-page :is(input,select,summary,button,a,h2):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:700px){.p03-page{gap:12px}.p03-columns,.p03-pair{grid-template-columns:1fr}.p03-pair{align-items:start;justify-items:stretch}.p03-pair button{justify-self:end}.p03-totals{gap:6px}.p03-totals>div{padding:9px}.p03-well,.p03-evidence-side{padding:10px}.p03-card{padding:14px}.p03-count-table{font-size:12px}}
+
+.p03-pagination{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+.p03-window{font-variant-numeric:tabular-nums}

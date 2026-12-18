@@ -1,0 +1,444 @@
+{
+  "format": "datapilot.a08.mapping.v1",
+  "kind": "reference-only",
+  "tables": [
+    {
+      "table": "dim_g01",
+      "fields": [
+        {
+          "csv": "category_id",
+          "stableKey": "col_category_id",
+          "semanticType": "business-key",
+          "unit": null
+        },
+        {
+          "csv": "label",
+          "stableKey": "col_label",
+          "semanticType": "text",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "table": "fact_g01",
+      "fields": [
+        {
+          "csv": "fact_id",
+          "stableKey": "col_fact_id",
+          "semanticType": "business-key",
+          "unit": null
+        },
+        {
+          "csv": "category_id",
+          "stableKey": "col_category_id",
+          "semanticType": "foreign-key",
+          "unit": null
+        },
+        {
+          "csv": "biz_day",
+          "stableKey": "col_biz_day",
+          "semanticType": "date",
+          "unit": null
+        },
+        {
+          "csv": "amount",
+          "stableKey": "col_amount",
+          "semanticType": "decimal-yuan",
+          "unit": "元"
+        }
+      ],
+      "relationship": {
+        "cardinality": "1:N",
+        "left": {
+          "table": "dim_g01",
+          "key": "col_category_id"
+        },
+        "right": {
+          "table": "fact_g01",
+          "key": "col_category_id"
+        }
+      },
+      "metrics": [
+        {
+          "id": "A08-G01-COUNT",
+          "kind": "count",
+          "groupFieldKey": "col_category_id",
+          "unit": "行"
+        },
+        {
+          "id": "A08-G01-AMOUNT",
+          "kind": "sum",
+          "fieldKey": "col_amount",
+          "groupFieldKey": "col_category_id",
+          "unit": "元",
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "table": "dim_g02",
+      "fields": [
+        {
+          "csv": "category_id",
+          "stableKey": "col_category_id",
+          "semanticType": "business-key",
+          "unit": null
+        },
+        {
+          "csv": "label",
+          "stableKey": "col_label",
+          "semanticType": "text",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "table": "fact_g02",
+      "fields": [
+        {
+          "csv": "fact_id",
+          "stableKey": "col_fact_id",
+          "semanticType": "business-key",
+          "unit": null
+        },
+        {
+          "csv": "category_id",
+          "stableKey": "col_category_id",
+          "semanticType": "foreign-key",
+          "unit": null
+        },
+        {
+          "csv": "biz_day",
+          "stableKey": "col_biz_day",
+          "semanticType": "date",
+          "unit": null
+        },
+        {
+          "csv": "amount",
+          "stableKey": "col_amount",
+          "semanticType": "decimal-yuan",
+          "unit": "元"
+        }
+      ],
+      "relationship": {
+        "cardinality": "1:N",
+        "left": {
+          "table": "dim_g02",
+          "key": "col_category_id"
+        },
+        "right": {
+          "table": "fact_g02",
+          "key": "col_category_id"
+        }
+      },
+      "metrics": [
+        {
+          "id": "A08-G02-COUNT",
+          "kind": "count",
+          "groupFieldKey": "col_category_id",
+          "unit": "行"
+        },
+        {
+          "id": "A08-G02-AMOUNT",
+          "kind": "sum",
+          "fieldKey": "col_amount",
+          "groupFieldKey": "col_category_id",
+          "unit": "元",
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "table": "dim_g03",
+      "fields": [
+        {
+          "csv": "category_id",
+          "stableKey": "col_category_id",
+          "semanticType": "business-key",
+          "unit": null
+        },
+        {
+          "csv": "label",
+          "stableKey": "col_label",
+          "semanticType": "text",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "table": "fact_g03",
+      "fields": [
+        {
+          "csv": "fact_id",
+          "stableKey": "col_fact_id",
+          "semanticType": "business-key",
+          "unit": null
+        },
+        {
+          "csv": "category_id",
+          "stableKey": "col_category_id",
+          "semanticType": "foreign-key",
+          "unit": null
+        },
+        {
+          "csv": "biz_day",
+          "stableKey": "col_biz_day",
+          "semanticType": "date",
+          "unit": null
+        },
+        {
+          "csv": "amount",
+          "stableKey": "col_amount",
+          "semanticType": "decimal-yuan",
+          "unit": "元"
+        }
+      ],
+      "relationship": {
+        "cardinality": "1:N",
+        "left": {
+          "table": "dim_g03",
+          "key": "col_category_id"
+        },
+        "right": {
+          "table": "fact_g03",
+          "key": "col_category_id"
+        }
+      },
+      "metrics": [
+        {
+          "id": "A08-G03-COUNT",
+          "kind": "count",
+          "groupFieldKey": "col_category_id",
+          "unit": "行"
+        },
+        {
+          "id": "A08-G03-AMOUNT",
+          "kind": "sum",
+          "fieldKey": "col_amount",
+          "groupFieldKey": "col_category_id",
+          "unit": "元",
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "table": "dim_g04",
+      "fields": [
+        {
+          "csv": "category_id",
+          "stableKey": "col_category_id",
+          "semanticType": "business-key",
+          "unit": null
+        },
+        {
+          "csv": "label",
+          "stableKey": "col_label",
+          "semanticType": "text",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "table": "fact_g04",
+      "fields": [
+        {
+          "csv": "fact_id",
+          "stableKey": "col_fact_id",
+          "semanticType": "business-key",
+          "unit": null
+        },
+        {
+          "csv": "category_id",
+          "stableKey": "col_category_id",
+          "semanticType": "foreign-key",
+          "unit": null
+        },
+        {
+          "csv": "biz_day",
+          "stableKey": "col_biz_day",
+          "semanticType": "date",
+          "unit": null
+        },
+        {
+          "csv": "amount",
+          "stableKey": "col_amount",
+          "semanticType": "decimal-yuan",
+          "unit": "元"
+        }
+      ],
+      "relationship": {
+        "cardinality": "1:N",
+        "left": {
+          "table": "dim_g04",
+          "key": "col_category_id"
+        },
+        "right": {
+          "table": "fact_g04",
+          "key": "col_category_id"
+        }
+      },
+      "metrics": [
+        {
+          "id": "A08-G04-COUNT",
+          "kind": "count",
+          "groupFieldKey": "col_category_id",
+          "unit": "行"
+        },
+        {
+          "id": "A08-G04-AMOUNT",
+          "kind": "sum",
+          "fieldKey": "col_amount",
+          "groupFieldKey": "col_category_id",
+          "unit": "元",
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "table": "dim_g05",
+      "fields": [
+        {
+          "csv": "category_id",
+          "stableKey": "col_category_id",
+          "semanticType": "business-key",
+          "unit": null
+        },
+        {
+          "csv": "label",
+          "stableKey": "col_label",
+          "semanticType": "text",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "table": "fact_g05",
+      "fields": [
+        {
+          "csv": "fact_id",
+          "stableKey": "col_fact_id",
+          "semanticType": "business-key",
+          "unit": null
+        },
+        {
+          "csv": "category_id",
+          "stableKey": "col_category_id",
+          "semanticType": "foreign-key",
+          "unit": null
+        },
+        {
+          "csv": "biz_day",
+          "stableKey": "col_biz_day",
+          "semanticType": "date",
+          "unit": null
+        },
+        {
+          "csv": "amount",
+          "stableKey": "col_amount",
+          "semanticType": "decimal-yuan",
+          "unit": "元"
+        }
+      ],
+      "relationship": {
+        "cardinality": "1:N",
+        "left": {
+          "table": "dim_g05",
+          "key": "col_category_id"
+        },
+        "right": {
+          "table": "fact_g05",
+          "key": "col_category_id"
+        }
+      },
+      "metrics": [
+        {
+          "id": "A08-G05-COUNT",
+          "kind": "count",
+          "groupFieldKey": "col_category_id",
+          "unit": "行"
+        },
+        {
+          "id": "A08-G05-AMOUNT",
+          "kind": "sum",
+          "fieldKey": "col_amount",
+          "groupFieldKey": "col_category_id",
+          "unit": "元",
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "table": "dim_g06",
+      "fields": [
+        {
+          "csv": "category_id",
+          "stableKey": "col_category_id",
+          "semanticType": "business-key",
+          "unit": null
+        },
+        {
+          "csv": "label",
+          "stableKey": "col_label",
+          "semanticType": "text",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "table": "fact_g06",
+      "fields": [
+        {
+          "csv": "fact_id",
+          "stableKey": "col_fact_id",
+          "semanticType": "business-key",
+          "unit": null
+        },
+        {
+          "csv": "category_id",
+          "stableKey": "col_category_id",
+          "semanticType": "foreign-key",
+          "unit": null
+        },
+        {
+          "csv": "biz_day",
+          "stableKey": "col_biz_day",
+          "semanticType": "date",
+          "unit": null
+        },
+        {
+          "csv": "amount",
+          "stableKey": "col_amount",
+          "semanticType": "decimal-yuan",
+          "unit": "元"
+        }
+      ],
+      "relationship": {
+        "cardinality": "1:N",
+        "left": {
+          "table": "dim_g06",
+          "key": "col_category_id"
+        },
+        "right": {
+          "table": "fact_g06",
+          "key": "col_category_id"
+        }
+      },
+      "metrics": [
+        {
+          "id": "A08-G06-COUNT",
+          "kind": "count",
+          "groupFieldKey": "col_category_id",
+          "unit": "行"
+        },
+        {
+          "id": "A08-G06-AMOUNT",
+          "kind": "sum",
+          "fieldKey": "col_amount",
+          "groupFieldKey": "col_category_id",
+          "unit": "元",
+          "scale": 2
+        }
+      ]
+    }
+  ]
+}

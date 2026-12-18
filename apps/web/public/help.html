@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数智清源 DataPilot · 使用说明</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f40;--dim:#4c6473;--paper:#fff;--line:#dae5e9;--green:#006e60;--tint:#e8f6f2;--warn:#ac381b;--soft:#fff1eb;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--ink:#e3eff5;--dim:#b2c8d4;--paper:#112635;--line:#375060;--green:#75e4c7;--tint:#163f40;--warn:#ffb39e;--soft:#452e29;color-scheme:dark}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#102b3b;color:white}header div,main{max-width:1110px;margin:auto;padding:0 28px}header div{display:flex;align-items:center;gap:14px;min-height:68px}
+header b{font:700 21px system-ui}header span{color:#a5e9d8}button{font:inherit;color:white;cursor:pointer;border:1px solid #86a7b7;border-radius:8px;background:none;padding:5px 13px;margin-left:auto;font-size:14px}
+main{display:grid;grid-template-columns:245px minmax(0,1fr);gap:64px;align-items:start;padding-block:38px 12vh}
+aside{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}
+input{display:block;width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:9px 12px}
+nav{display:grid;margin:12px 0;gap:2px}a{color:var(--green);text-underline-offset:4px}nav a{padding:8px 12px;color:var(--dim);text-decoration:none;border-radius:7px;font-size:15px}
+nav a:hover,nav a[aria-current]{background:var(--tint);color:var(--green)}:focus-visible{outline:3px solid #299eab;outline-offset:2px}
+section{scroll-margin:24px;border-bottom:1px solid var(--line);padding-bottom:30px;margin-bottom:32px}
+h1,h2,h3{line-height:1.4;margin:0 0 12px;letter-spacing:-.02em}h1{font-size:32px}h2{font-size:24px}h3{font-size:18px;margin-top:24px}
+p{margin:10px 0}small,#status{color:var(--dim);font-size:14px}ol,ul{padding-left:1.4em}li{margin:9px 0}li::marker,strong{color:var(--green);font-weight:bold}
+.paths a{display:block;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}.paths a:last-child{border:0}
+.paths a:hover{text-decoration:underline}.paths span{float:right}
+figure{margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}figure div{background:var(--tint);color:var(--green);padding:16px;border-radius:10px}
+figure div:first-child{background:var(--soft);color:var(--warn)}figure b{display:block;font:700 28px/1.6 system-ui}figcaption{grid-column:1/-1;color:var(--dim);font-size:15px}
+@media(max-width:800px){main{display:block;padding:18px}aside{position:static;max-height:none;margin-bottom:20px}nav{display:flex;flex-wrap:wrap;gap:5px}nav a{font-size:14px;background:var(--tint);padding:7px 9px}header div{padding:8px 16px;gap:8px}h1{font-size:26px}h2{font-size:22px}figure div{padding:12px}figure b{font-size:22px}figure{font-size:14px}}
+@media(max-width:365px){figure{grid-template-columns:1fr}header b{font-size:17px}}
+@media print{aside,button,.paths,#status{display:none}main,section[hidden]{display:block!important}main{padding:0}body{font-size:11pt}figure,li,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}header div{color:#173743}section{margin:12px 0;padding:6px 0}}
+[hidden]{display:none!important}
+ .search-tools{display:flex;align-items:center;gap:5px;margin-top:6px}.search-tools button{min-height:36px;color:var(--green);border-color:var(--line);margin:0}.search-tools button:disabled{color:var(--dim);cursor:default}.search-tools small{margin-inline-start:auto}
+ .skip-help{position:absolute;left:12px;top:4px;transform:translateY(-180%);z-index:5;background:var(--paper);padding:4px 12px}.skip-help:focus{transform:none}
+ @media print{article section[hidden]{display:block!important}.skip-help,.search-tools{display:none!important}}
+</style>
+<a class="skip-help" href="#guide-content">跳到说明正文</a>
+<header><div><b>DataPilot</b><span>使用说明</span><button id="print" type="button">打印全册</button></div></header>
+<main>
+<aside>
+<input id="q" type="search" autocomplete="off" placeholder="搜金额、导入、备份…" aria-label="搜索使用说明">
+<div class="search-tools"><button id="clear-search" type="button" disabled>清空搜索</button><small>Esc 也可清空</small></div>
+<nav aria-label="说明目录">
+<a href="#start">第一次使用</a><a href="#ledger">多表核对</a><a href="#home">工作台</a><a href="#import">导入表格</a><a href="#quick-check">检查一张表</a><a href="#table-compare">对比两张表</a><a href="#monthly-append">合并同类月报</a><a href="#summary-stats">统计与报告</a><a href="#knowledge">项目知识库</a><a href="#project">项目工具</a><a href="#health">启动诊断</a><a href="#design">设计基线</a><a href="#save">保存与备份</a>
+</nav>
+<small>数智清源 · 本机使用说明<br>可离线查阅，关闭说明即可回到原页面。这是本机说明，不是你的项目结果。</small>
+</aside>
+<article id="guide-content" tabindex="-1">
+<div id="status" role="status"></div>
+<section id="start">
+<h1>今天想用表格做什么？</h1>
+<p>手头有一张表，可以检查哪些行有错漏；没有文件也能先看一次内置示例，练习如何判断报表能不能用。两条路径彼此独立。</p>
+<div class="paths">
+<a href="#ledger"><span>→</span>没有文件？看看为什么两份报表不同</a>
+<a href="#import"><span>→</span>我有表格，想检查数据</a>
+<a href="#knowledge"><span>→</span>我有说明文档，想找到原文</a>
+<a href="#health"><span>→</span>页面打不开，或找不到项目</a>
+</div>
+<p><b>重看引导：</b>回到原页面点「展开引导」。专业模式首次默认收起。项目中的「跳过说明」只收起指引，不取消任务、清除文件或删除成果。禁用浏览器存储时，折叠偏好可能只在本页有效。</p>
+<p>本说明搜索只在当前页查找，不会搜索项目内容。打印会显示全部章节。离线查看时请将 help.html 和同目录的 help.js 放在一起。</p>
+</section>
+<section id="ledger">
+<h2>回款教学示例 · 两份报表，哪份能用？</h2>
+<p>在工作台点「看一个核对例子」，专业模式也可直达「多表核对实验室」。不用建项目。以下是内置合成教学案例，不是项目结果。先想一想：金额对不上时，你会拿哪几条记录说明理由？下文是学习提示，不是盲测题面。若要跟着讲解，选企业 A、2026 年 6 月末。原始错例显示「存在差异」是预期结果。</p>
+<p>若已有进度，请先核对当前版本。改过金额、拆过回款或使用导入快照时，下面的数字不一定适用。不要为看说明而重置；可保留原标签页，在新标签页查看说明。之前已修复的原例可以选择「重跑教学错例」，会产生一次案例变更。</p>
+<figure>
+<div>按到账记录算合同<b>250 元</b>100 + 100 + 50<br>回款率 20.00%</div>
+<div>每份合同只算一次<b>150 元</b>100 + 50<br>回款率 33.33%</div>
+<figcaption>两边都收到了 50 元。变化的是合同总额，50 ÷ 150 约等于 33.33%。多出来的是被重复计入的合同金额，不是一笔额外的到账。</figcaption>
+</figure>
+<ol>
+<li>点「定位差异」，在「金额追溯」看 C01。它只签了一次，金额 100 元。P01 收 20 元，P02 收 30 元，两笔钱都要保留。</li>
+<li>点「查看来源行」看原表。按明细连接时 C01 出现了两行，100 元也跟着算了两次。所以试算显示 3 份，独立复算只找到 2 份合同。</li>
+<li>点「预览修复方案」。先把同一合同的回款加起来，再与合同对应。点「确认修复并复验」，两边应同为 150 元，差额归零。不要删除第二笔回款，也不要按金额去重。</li>
+<li>切到 7 月末，累计收款 60 元，回款率 40%。切到企业 B，合同总额为零，横线表示无法计算，不能当成 0%。</li>
+</ol>
+<h3>其他按钮什么时候用？</h3>
+<p><b>原始数据</b>看输入行，<b>计算逻辑</b>看怎么算，<b>版本记录</b>看改过什么。试试「拆分一笔回款」，观察同样的钱分几次收到会不会影响合同额。</p>
+<p><b>核对助手</b>用于询问案例，<b>实训练习</b>用于自己做题。<b>用自己的三张表核对回款</b>只适用于回款模板。主体表说明统计谁，合同表说明应收多少，流水表说明实际到账。普通单表检查不需要这三张表。导入快照只留在当前页，离开或重置前先导出。</p>
+<p><b>导出</b>可下载差异诊断或核验成果。<b>重载成果</b>读入这类 JSON 文件重新计算。文件含原始输入，请妥善保管。「项目工作台」回到项目列表。</p>
+</section>
+<section id="home">
+<h2>工作台 · 为什么只有几个菜单？</h2>
+<p>工作区像文件柜，项目是里面的文件夹。可以「继续上次项目」或在列表搜索、筛选。找不到时先清空筛选或查看已归档；同步失败时先重试。若以前有项目，请先核对启动目录。归档项目只供查看，不能直接导入或执行。</p>
+<p>项目打开后，轻量模式的「我的表格」「数据检查」「知识库」，对应专业模式的「数据资产」「质量治理」「知识与关联」。用顶部工作区或 Ctrl + K 切换项目。左侧收起时可展开导航。</p>
+<ul>
+<li><b>轻量模式</b>适合日常使用。切成专业模式可多看字段类型的推断依据、文件编码和校验值。月亮按钮切换明暗。</li>
+<li><b>AI 面板</b>在项目里可试「盘点当前项目的数据表」。先读建议再确认。当前便携版未接真实模型，A05 是模拟接管练习。</li>
+<li>展开「案例与练习」：<b>连接预演</b>练习数据接入，「科研数据练习」和「多表工程验收」在专业模式分别叫 A07、A08。<b>A07 科研实训</b>练习科研数据处理，<b>A08 工程验收</b>练习多表工程检查。第一次使用都可以跳过。</li>
+<li><b>执行与日志</b>查看当前操作的过程和依据。底栏「API 已连接」只表示网页联系得上本机程序。</li>
+</ul>
+</section>
+<section id="import">
+<h2>导入表格 · 从第一份文件开始</h2>
+<ol>
+<li>在工作台点「检查一张表」。选你的项目，或新建一个空白项目。这里不需要合同和流水，只要一张你有权检查的表。</li>
+<li>进入「我的表格」或专业模式的「数据资产」。数据源用来区分文件来自哪里。可以选择已有来源，或点「新建数据源」，命名为「练习文件」，再点「创建数据源」。</li>
+<li>点「导入数据文件」。再次核对来源；有多个来源时请明确选择。只用授权的 CSV 或 XLSX。选择或拖入时，文件会在本机暂存，尚未生成项目表格。可用包内 <b>program/fixtures/synthetic/a03-workbench</b> 的 hosts.csv（合成主体名单）练习。</li>
+<li>查看分组、表名和字段，核实分片是否齐全。暂不导入就点「取消批次」。确定后点「确认并导入」，核对服务返回的资产数量。响应丢失时先回到表格列表确认，不要重复提交。另存原件。</li>
+<li>到「数据检查」选择同名表格，确认当前版本。在「规则与映射」选择或新建一条规则。例如保留默认的非空检查，填写规则名称，在「从当前表格添加必填列」选定列名，核对后点「创建并映射」。点「开始检测」会保存检测记录，不修改原表。</li>
+<li>打开「异常中心」的一条记录，对照来源行和实际值。没有异常只表示本次规则在已扫描范围内没发现问题。缺片、拒绝行、明细截断或历史版本都要单独核对。查看一行不代表已处理。预览不改表；确认清洗才生成新版本。在「清洗计划」里查看与新版本匹配的复检结果，不能用旧批次替新版本作结论。</li>
+</ol>
+<h3>试着核对两张表</h3>
+<p>在同一项目继续导入合成 contracts.csv（合同）。进「知识与关联 → 字段字典」，把两张表的 subject_id 都解释为主体编号，把 contracts.amount 解释为合同金额，金额单位填元。逐项写来源、保存候选并签认。签认就是由人确认这列的意思。</p>
+<p>到「关系核验」，左选 hosts，右选 contracts，两边按 subject_id 对应。选一对多，即一个主体可以有多份合同。运行核验，检查结果后保存候选、填理由并签认。</p>
+<p>到「指标核验 → 双表主从核对」，选择刚确认的关系和 amount，点「按主键汇总并复算」。<strong>001 为 150 元，002 无明细，003 为 30 元，合计 180 元。</strong>这里统计全部主体，实验室前例只看企业 A。无明细表示没找到对应合同。</p>
+</section>
+<section id="quick-check">
+<h2>检查一张表 · 先看一行代表什么</h2>
+<p>适用于一份 CSV 或一个 XLSX 表页。仅在浏览器选择文件不等于保存；选择目标项目和来源，完成暂存、确认导入后，才会生成项目表格。你也可以从已有表格详情进入「检查这张表」。</p>
+<ol><li>先选行的含义。报名名单通常一人一行，签到流水却允许同一人出现多次。分别选择编号列和一个需要填写的业务列。开始检查不会改表。</li>
+<li>点开问题，按文件、表页、原始行号查原值。完全重复和同号异值不是一回事；同号异值整组保留待核，空金额不等于零。部分扫描、空表、未读取或明细截断不等于整表通过。</li>
+<li>如有完全相同且可安全处理的行，先预览去除副本的数量，再确认生成新版本。取消预览不生成版本。处理后点「检查新版本」；旧结果不能证明新版本已检查。</li>
+<li>可另存问题清单或不含原行的检查摘要。确认处理并复检后，可另存 CSV 副本；不会覆写原件，也不保留 Excel 格式、原工作簿公式或其他表页。请把编号列作为文本导入，保留前导零。</li></ol>
+</section>
+<section id="table-compare">
+<h2>对比两张表 · 核对报名和签到差异</h2>
+<p>从工作台或项目资产页打开，选择同一项目内两张已获授权的表。给两侧定角色，各选一个共同编号对应的列，再按需添加对比字段。先预览范围，再确认开始，只读核对不会改写原表或改变已签认关系。</p>
+<ol><li>默认按原文本匹配；001 不等于 1，大小写也不同。可预览去除键首尾空格的效果。空键、重复键或碰撞需要核实，不会自动配对或合并。金额与日期按文本比较，不换算单位或格式。</li>
+<li>左右输入各自对账，行数不等于唯一编号数或人数。在差异里按文件、表页和原行核实；原值默认遮挡。来源版本变化后旧结果标为历史，请刷新、重新预览和比较。</li>
+<li>导出前先看涉及的字段并确认有权下载。完整分类 CSV 包括所有类别，而非页面样例；在 Excel 中用「从文本/CSV」导入，把编号列设为文本以保留前导零。</li></ol>
+<p>每侧最多 5,000 条、4 MiB，最多 8 对字段；页面最多预览 200 组，导出最多 8 MiB。CSV 保留原文本；XLSX 所选列须为文本或空单元格，不猜测公式、日期或数值的显示格式。</p>
+</section>
+<section id="summary-stats"><h2>统计一张表 · 数的是人次还是人数？</h2><p>从首页、项目资产或刚合并的新表进入。计行会将同一人参加两次算两人次；按人员键去重会计为一人。若同一人在两个组出现过，各组人数不能直接相加当全局人数。</p><ol><li>选择表、统计方式与分组。求和或比率请确认单位；比率先分别合计再相除。限定期间时明确选择日期列，包含起止两天。空组会排除，数值缺失不当零。</li><li>确认口径后只试算，不保存。核对图表和等价表格、纳入及排除，展开逐行依据看来源版本与原始位置。零分母表示不适用，不是 0%。</li><li>明确保存后可只读打开历史，再选择是否独立复算、下载离线摘要或 CSV。默认摘要不带原始行，组名仍可能识别个人；逐行依据另选。来源变化后旧值不是当前值。未完成复算不标为已复算，复算不代表签认或发布。</li></ol></section>
+<section id="monthly-append"><h2>合并多份同类表 · 按月纵向追加</h2><p>各月请先分别导入为独立表，再从首页选择「合并多份同类表」和项目，或从项目资产页直接进入。追加增加记录，不去重，不是按编号横向补列。</p><ol><li>按来源位置选择 2 至 8 张表。展开每份来源，核查候选字段、实际列序与单位；元和万元不可直接混加。若要排除整份表，必须写明原因。</li><li>填写新表名并确认已核对映射。预览核对原始物理行数 = 纳入 + 拒收 + 明确排除，缺失金额不作零元。展开逐行来源，按文件、版本、表页和原行号回查。</li><li>只有在确认框中点击「确认写入新表」才会新建项目资产；取消不写入。下次使用模板仍须复核，表头、单位和类型变化时不能直接确认。</li></ol><p>单份上限 5,000 行、64 列，各份原文件与规范化行分别限 4 MiB；合计最多 10,000 行、总载荷 4 MiB、32 个输出列。任一超限即拒绝。只接受保留原始物理坐标的完整封存导入表；源文件曾被拒收、缺片或数据未读完时不做部分合并。先前合并和 ETL 产物可供统计，不能再次充当原始月报。</p></section>
+<section id="knowledge">
+<h2>建立项目知识库 · 原文在哪里？</h2>
+<ol>
+<li>在工作台点「建立项目知识库」，选定项目后进入「查看本地文档」。无需先有表格。也可从「知识库」的「本地文档」标签进入。</li>
+<li>点「下载合成说明」练习，或使用已获授权的 UTF-8 TXT 或 Markdown（每个版本最多 64 KiB）。点「导入本机文档」，选择文件后再确认。仅选中文件不会上传，确认后原件保存在当前项目的本机文档库。</li>
+<li>输入原文中的关键词，例如合成说明中的「回款」，点「检索文档」。这里只检索未归档文档最新版本内的同一行。没有匹配可缩短关键词；资料不完整时不要推断为没有记录。</li>
+<li>点「查阅原文行」，核对文档版本、行号和高亮文本。旧版本不代表当前规则。需要引用时，前往项目 Wiki 的备注，搜索引用并核对，加入草稿后还要明确保存，看到「备注已保存」才算保存。</li>
+</ol>
+<p>文档不会自动成为已签认的规则，也不自动参与执行。普通项目 ZIP 默认不含这些文档，需在「导出所选资料」中明确选择版本；受限冷恢复也不迁移本地文档库。请保留原件。不要导入密钥或未经授权的个人资料。</p>
+</section>
+<section id="project">
+<h2>项目工具 · 下一步去哪儿？</h2>
+<ul>
+<li><b>项目概览、项目设置</b>用来了解进展、管理项目资料。<b>数据资产</b>查看导入的表、列和历史版本。</li>
+<li><b>质量治理</b>查空值、重复等问题。<b>知识与关联</b>记录每列的意思、表和表怎么对应。Wiki 汇集项目知识，方便回查依据。</li>
+<li><b>指标核验</b>按同一套规则再算一遍。口径指统计谁、哪段时间、怎么加总。回执记录某次计算的输入和结果。若提示依据已变，请检查新版本和签认后再算。</li>
+<li><b>分析与报告</b>查看结果和解释。复算一致只说明两种算法在当前输入下相符，仍需核实原表与业务规则。</li>
+<li><b>SQL 试算</b>适合懂查询语句的人先看结果。<b>ETL 数据加工</b>把选列、汇总等步骤做成可重复使用的任务。先预览，确认生成前看清输入、行数和金额。</li>
+<li><b>工作流</b>按步骤组织任务，<b>实训</b>用案例练手。只查一张表的错漏可以先跳过这些工具。</li>
+</ul>
+</section>
+<section id="health">
+<h2>启动诊断 · 哪些信息需要管？</h2>
+<p>看到绿色「整体正常」即可回工作台。这里检查运行环境，表格内容是否正确要另做核验。</p>
+<ul>
+<li><b>HTTP 服务</b>看浏览器能否联系程序。打不开时，确认启动窗口还开着，复制窗口这一次显示的完整地址。127.0.0.1 指本机，端口可能改变。</li>
+<li><b>SQLite 元数据</b>是本机项目目录和记录。schema v21 是数据结构版本，WAL 是记录写入的方式。接口版本、T4 兼容标记和应用版本各有用途，数字可以不同。</li>
+<li><b>数据根目录</b>看文件放在哪里、能否写入、剩余空间。默认便携版的 ./workspace 位于 program 下。换了启动目录可能看到空工作区，先找原启动位置，不要覆盖旧库。</li>
+<li><b>配置来源</b>看启动设置来自哪里。production 表示程序的运行模式，不能据此判定已通过正式验收。</li>
+</ul>
+<p>有异常时点「重新检查」。仍异常请记录失败项、提示和应用版本，隐去个人路径及业务内容。不要自行删除数据库文件。</p>
+</section>
+<section id="design">
+<h2>设计基线 · 这页可以跳过</h2>
+<p>这是开发者核对界面样式的样板。色块说明提示颜色，字体与层级展示标题和正文，间距、圆角和阴影用于比较控件外观。示例中的散列值、版本和状态不代表项目数据。要改明暗用右上角主题按钮，要看运行状态去「启动诊断」。</p>
+</section>
+<section id="save">
+<h2>保存与备份 · 下次怎样接着做？</h2>
+<p><b>模板不是备份。</b>新建项目模板只预设配置，不会导入你的文件。月报映射模板记录列的对应关系，不保存月报原始行。文件暂存只供预览，还没有生成正式项目表格。点击「确认并导入」才会创建表；若回执不清楚，先只读核对，不要重复提交。</p>
+<p><b>只做了实验室练习</b>，先导出 JSON。合成案例的最近变动保存在当前浏览器，换地址或浏览器可能看不到。下次用「重载成果」。</p>
+<p><b>在项目里工作</b>，等任务完成并确认保存，再在启动窗口按回车退出。下次从相同目录启动。使用「备份与恢复」时先看包含范围，重要回执另存。项目 ZIP 不能保证恢复全部历史和授权。</p>
+        <p><b>本地文档与项目手册</b>：普通项目 ZIP 默认不带本地文档、手册备注或段落引用。需要迁移时用「导出所选资料」选定版本和备注。只迁入新项目，导入文档默认归档供查证，并不替代原件。受限冷恢复不迁移本地文档库和手册备注，请另存原件。</p>
+        <p><b>查核回款率</b>：项目内打开「知识库」查找依据；分清文字资料、已签认规则、原回执与手册备注。更新说明后应回查原文版本和行号，再自行决定是否复算。只支持 UTF-8 TXT 或 Markdown；PDF、Word 和图片应先另存为可核对行号的文本。</p>
+<p><b>更换电脑或版本前</b>，正常关闭后按便携版「冷备份与恢复」指引先演练，恢复到新目录并核对数据。确认无误前保留原目录。备份和导出文件都可能包含原表。</p>
+<a href="#start">回到开头 ↑</a>
+</section>
+</article>
+</main>
+<script src="./help.js"></script>
+</html>

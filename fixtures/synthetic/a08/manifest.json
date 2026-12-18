@@ -1,0 +1,423 @@
+{
+  "format": "datapilot.a08.synthetic.v1",
+  "generator": "datapilot.a08.fixture.v1",
+  "generatedAt": "2026-12-16T00:00:00.000Z",
+  "dataClass": "synthetic",
+  "encoding": "UTF-8",
+  "bom": false,
+  "newline": "LF",
+  "timezone": "Asia/Shanghai",
+  "amountUnit": "元",
+  "expectedAmountUnit": "分",
+  "totals": {
+    "tables": 12,
+    "csvFiles": 13,
+    "dimensionRows": 24,
+    "factRows": 6000,
+    "metricDefinitions": 12
+  },
+  "oracle": {
+    "path": "expected.json",
+    "sha256": "c9fb1eced032c28d8bc181d2dab7d9d6356035e9ab2e6ea2f0914ce160901e72",
+    "bytes": 8390,
+    "version": "datapilot.a08.series.v1",
+    "method": "independent-arithmetic-series"
+  },
+  "groups": [
+    {
+      "k": 1,
+      "dimension": {
+        "table": "dim_g01",
+        "path": "dimensions/dim_g01.csv",
+        "sha256": "084f333ddeff3c3b84964c6014c936bae33a488f555cb5da1e70642982192647",
+        "bytes": 110,
+        "rows": 4,
+        "ordinal": 1,
+        "firstSourceLine": 2,
+        "lastSourceLine": 5,
+        "columns": [
+          "category_id",
+          "label"
+        ]
+      },
+      "fact": {
+        "table": "fact_g01",
+        "columns": [
+          "fact_id",
+          "category_id",
+          "biz_day",
+          "amount"
+        ],
+        "rows": 1000,
+        "declaredParts": null,
+        "parts": [
+          {
+            "path": "facts/fact_g01.csv",
+            "sha256": "608cbacae3371257905c921093cb5dcf073acef5424d48495aca6106790d357c",
+            "bytes": 29928,
+            "ordinal": 1,
+            "startFact": 1,
+            "endFact": 1000,
+            "rows": 1000,
+            "partition": null,
+            "partitionKey": null,
+            "firstSourceLine": 2,
+            "lastSourceLine": 1001
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "id": "A08-G01-COUNT",
+          "kind": "count",
+          "groupFieldKey": "col_category_id",
+          "unit": "行"
+        },
+        {
+          "id": "A08-G01-AMOUNT",
+          "kind": "sum",
+          "fieldKey": "col_amount",
+          "groupFieldKey": "col_category_id",
+          "unit": "元",
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "dimension": {
+        "table": "dim_g02",
+        "path": "dimensions/dim_g02.csv",
+        "sha256": "0d4cf88a02700d00e084ac4415bf770f6278c9f7eb685a3d8fc2357840d309e7",
+        "bytes": 110,
+        "rows": 4,
+        "ordinal": 1,
+        "firstSourceLine": 2,
+        "lastSourceLine": 5,
+        "columns": [
+          "category_id",
+          "label"
+        ]
+      },
+      "fact": {
+        "table": "fact_g02",
+        "columns": [
+          "fact_id",
+          "category_id",
+          "biz_day",
+          "amount"
+        ],
+        "rows": 1000,
+        "declaredParts": null,
+        "parts": [
+          {
+            "path": "facts/fact_g02.csv",
+            "sha256": "1d1eb4828804b1c1c721ae85e1b8fc2ee8123a97b5a017fc09572ac6d235bc63",
+            "bytes": 29928,
+            "ordinal": 1,
+            "startFact": 1,
+            "endFact": 1000,
+            "rows": 1000,
+            "partition": null,
+            "partitionKey": null,
+            "firstSourceLine": 2,
+            "lastSourceLine": 1001
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "id": "A08-G02-COUNT",
+          "kind": "count",
+          "groupFieldKey": "col_category_id",
+          "unit": "行"
+        },
+        {
+          "id": "A08-G02-AMOUNT",
+          "kind": "sum",
+          "fieldKey": "col_amount",
+          "groupFieldKey": "col_category_id",
+          "unit": "元",
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "dimension": {
+        "table": "dim_g03",
+        "path": "dimensions/dim_g03.csv",
+        "sha256": "0c07a14b09c162511e23393301df33fa6a55c4dd671aabb8adb1879808ca96c6",
+        "bytes": 110,
+        "rows": 4,
+        "ordinal": 1,
+        "firstSourceLine": 2,
+        "lastSourceLine": 5,
+        "columns": [
+          "category_id",
+          "label"
+        ]
+      },
+      "fact": {
+        "table": "fact_g03",
+        "columns": [
+          "fact_id",
+          "category_id",
+          "biz_day",
+          "amount"
+        ],
+        "rows": 1000,
+        "declaredParts": null,
+        "parts": [
+          {
+            "path": "facts/fact_g03.csv",
+            "sha256": "d3445276425ffd68bc48d39faab9eef721bb3d7072a7fed36adeb3afaef432d7",
+            "bytes": 29928,
+            "ordinal": 1,
+            "startFact": 1,
+            "endFact": 1000,
+            "rows": 1000,
+            "partition": null,
+            "partitionKey": null,
+            "firstSourceLine": 2,
+            "lastSourceLine": 1001
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "id": "A08-G03-COUNT",
+          "kind": "count",
+          "groupFieldKey": "col_category_id",
+          "unit": "行"
+        },
+        {
+          "id": "A08-G03-AMOUNT",
+          "kind": "sum",
+          "fieldKey": "col_amount",
+          "groupFieldKey": "col_category_id",
+          "unit": "元",
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "dimension": {
+        "table": "dim_g04",
+        "path": "dimensions/dim_g04.csv",
+        "sha256": "7942fbec326735fe9a048dd8175b36660a1f21544a4e4a3948fb222ddb5ff62c",
+        "bytes": 110,
+        "rows": 4,
+        "ordinal": 1,
+        "firstSourceLine": 2,
+        "lastSourceLine": 5,
+        "columns": [
+          "category_id",
+          "label"
+        ]
+      },
+      "fact": {
+        "table": "fact_g04",
+        "columns": [
+          "fact_id",
+          "category_id",
+          "biz_day",
+          "amount"
+        ],
+        "rows": 1000,
+        "declaredParts": null,
+        "parts": [
+          {
+            "path": "facts/fact_g04.csv",
+            "sha256": "3fd0864956c77aa47b8580763cbbae7d5e865709b3c2fe7ffec1ce8c8a1ff330",
+            "bytes": 29928,
+            "ordinal": 1,
+            "startFact": 1,
+            "endFact": 1000,
+            "rows": 1000,
+            "partition": null,
+            "partitionKey": null,
+            "firstSourceLine": 2,
+            "lastSourceLine": 1001
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "id": "A08-G04-COUNT",
+          "kind": "count",
+          "groupFieldKey": "col_category_id",
+          "unit": "行"
+        },
+        {
+          "id": "A08-G04-AMOUNT",
+          "kind": "sum",
+          "fieldKey": "col_amount",
+          "groupFieldKey": "col_category_id",
+          "unit": "元",
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "dimension": {
+        "table": "dim_g05",
+        "path": "dimensions/dim_g05.csv",
+        "sha256": "174a5d2b2f4941570a668d68ca40f0a0cdc9a86b26c62ef0da4c2e0625a9338c",
+        "bytes": 110,
+        "rows": 4,
+        "ordinal": 1,
+        "firstSourceLine": 2,
+        "lastSourceLine": 5,
+        "columns": [
+          "category_id",
+          "label"
+        ]
+      },
+      "fact": {
+        "table": "fact_g05",
+        "columns": [
+          "fact_id",
+          "category_id",
+          "biz_day",
+          "amount"
+        ],
+        "rows": 1000,
+        "declaredParts": null,
+        "parts": [
+          {
+            "path": "facts/fact_g05.csv",
+            "sha256": "5acb8882c660ccb23651b294ad3240c3b4c40cfef6436b6caec581975c954417",
+            "bytes": 29928,
+            "ordinal": 1,
+            "startFact": 1,
+            "endFact": 1000,
+            "rows": 1000,
+            "partition": null,
+            "partitionKey": null,
+            "firstSourceLine": 2,
+            "lastSourceLine": 1001
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "id": "A08-G05-COUNT",
+          "kind": "count",
+          "groupFieldKey": "col_category_id",
+          "unit": "行"
+        },
+        {
+          "id": "A08-G05-AMOUNT",
+          "kind": "sum",
+          "fieldKey": "col_amount",
+          "groupFieldKey": "col_category_id",
+          "unit": "元",
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "k": 6,
+      "dimension": {
+        "table": "dim_g06",
+        "path": "dimensions/dim_g06.csv",
+        "sha256": "b6ca86737e73f35881a9ea901647efe355a932724236b1792f9075aed3566875",
+        "bytes": 110,
+        "rows": 4,
+        "ordinal": 1,
+        "firstSourceLine": 2,
+        "lastSourceLine": 5,
+        "columns": [
+          "category_id",
+          "label"
+        ]
+      },
+      "fact": {
+        "table": "fact_g06",
+        "columns": [
+          "fact_id",
+          "category_id",
+          "biz_day",
+          "amount"
+        ],
+        "rows": 1000,
+        "declaredParts": 2,
+        "parts": [
+          {
+            "path": "facts/fact_g06_part_001of002.csv",
+            "sha256": "1d19c14e81c0f978189e3cf87d4eb0785f8d4c683491f3ee9d1286826581333e",
+            "bytes": 14927,
+            "ordinal": 1,
+            "startFact": 1,
+            "endFact": 500,
+            "rows": 500,
+            "partition": "2026-01",
+            "partitionKey": "1",
+            "firstSourceLine": 2,
+            "lastSourceLine": 501
+          },
+          {
+            "path": "facts/fact_g06_part_002of002.csv",
+            "sha256": "6cd805a34c957392e0a466b51dc7b7e383073295cc950d47e1a02e4f0d980f7d",
+            "bytes": 15036,
+            "ordinal": 2,
+            "startFact": 501,
+            "endFact": 1000,
+            "rows": 500,
+            "partition": "2026-02",
+            "partitionKey": "2",
+            "firstSourceLine": 2,
+            "lastSourceLine": 501
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "id": "A08-G06-COUNT",
+          "kind": "count",
+          "groupFieldKey": "col_category_id",
+          "unit": "行"
+        },
+        {
+          "id": "A08-G06-AMOUNT",
+          "kind": "sum",
+          "fieldKey": "col_amount",
+          "groupFieldKey": "col_category_id",
+          "unit": "元",
+          "scale": 2
+        }
+      ]
+    }
+  ],
+  "documentation": {
+    "ddl": {
+      "path": "docs/schema.sql",
+      "sha256": "5d0ca9ea2b0acda945227c0a206dd9bedc3af5b7213850f652fa3c3a877fc639",
+      "bytes": 4612
+    },
+    "rules": {
+      "path": "docs/rules.json",
+      "sha256": "b86854e9572bf57874740e6bacbc3a24f317c3715544e82f05c6ae25cbb5b6c8",
+      "bytes": 10019
+    },
+    "mapping": {
+      "path": "docs/mapping.json",
+      "sha256": "b794e0b781bf7910c4c0ebc448b3ec7295625fd20bf0f91a0aaea066d7304d6e",
+      "bytes": 10127
+    },
+    "rowIndex": {
+      "path": "docs/source-row-index.csv",
+      "sha256": "424044ec67110acd74b3c257982110764f6c31cdca6c5579ab593720dcc0f333",
+      "bytes": 373734,
+      "rows": 6024
+    },
+    "guide": {
+      "path": "README.md",
+      "sha256": "9057d122a0f1f6e6cca80e9d1b85efdedbdda1a8fef92fd853ecd6940259789d",
+      "bytes": 1191
+    }
+  }
+}

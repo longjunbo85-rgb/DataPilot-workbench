@@ -1,0 +1,62 @@
+.gm-panel {display:grid;grid-template-columns:minmax(0,1fr);}
+.gm-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.gm-panel .gm-filter {width:min(220px,100%);}
+.gm-pair-fields {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px;}
+.gm-formula {overflow-wrap:anywhere;color:var(--text-primary);}
+.gm-ratio .data-table {width:100%;table-layout:fixed;}
+.gm-ratio .data-table thead th,.gm-ratio .data-table tbody td :is(strong,small) {white-space:normal;overflow-wrap:anywhere;}
+.gm-ratio .data-table tbody td:last-child strong {color:var(--accent);}
+.gm-table {overflow:auto;max-height:470px;}
+.gm-table .data-table {min-width:100%;font-variant-numeric:tabular-nums;}
+.gm-table .data-table :is(th,td) {padding:10px 14px;text-align:right;vertical-align:middle;}
+.gm-table .data-table th:first-child {text-align:left;min-width:96px;}
+.gm-table .data-table tbody th {max-width:28ch;white-space:pre-wrap;overflow-wrap:anywhere;font:600 13px var(--font-mono);}
+.gm-table .data-table thead th {background:var(--bg-subtle);}
+.gm-table .data-table strong,.gm-table .data-table small {display:block;white-space:nowrap;}
+.gm-table .data-table small {color:var(--text-secondary);font-size:12px;margin-top:2px;}
+.gm-panel .mt-hint code {overflow-wrap:anywhere;}
+.mt-root .gm-normal {display:contents;}
+.mt-root .gm-normal[hidden] {display:none;}
+@container (max-width:640px) {
+  .gm-fields {grid-template-columns:minmax(0,1fr);gap:10px;}
+  .gm-panel .gm-filter {width:100%;}
+  .gm-table .data-table :is(th,td),.mt-root .gm-table .data-table thead th {padding:8px;}
+}
+@container (max-width:505px) {
+  .gm-table .data-table {display:block;width:100%;table-layout:fixed;}
+  .gm-table .data-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .gm-table .data-table tbody {display:block;}
+  .gm-table .data-table tbody tr {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr);}
+  .gm-ratio .data-table tbody tr {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .gm-table .data-table tbody th {grid-column:1/-1;max-width:none;background:var(--bg-subtle);}
+  .gm-table .data-table td {min-width:0;font-variant-numeric:tabular-nums;text-align:center;}
+  .gm-table .data-table td::before {display:block;content:attr(data-label);font-size:12px;color:var(--text-secondary);margin-bottom:5px;}
+  .gm-table .data-table td:only-of-type {grid-column:1/-1;display:flex;align-items:center;gap:18px;}
+  .gm-table .data-table td:only-of-type::before {margin:0;}
+  .gm-table .data-table strong,.gm-table .data-table small {white-space:normal;overflow-wrap:anywhere;}
+}
+
+
+.gm-stack,.gm-library,.gm-detail,.gm-summary,.gm-history,.gm-save {display:grid;gap:14px;min-width:0;}
+.gm-tab {align-items:center;}
+.gm-save,.gm-history {padding-top:16px;border-top:1px solid var(--border-default);}
+.gm-save > button {justify-self:start;}
+.gm-save-fields {min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;border:0;padding:0;margin:0;}
+.gm-library-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(197px,100%),1fr));gap:10px;}
+.gm-item {text-align:left;font:inherit;padding:12px 14px;background:var(--bg-subtle);color:var(--text-primary);border:1px solid var(--border-default);border-radius:10px;cursor:pointer;min-width:0;}
+.gm-item strong,.gm-meaning,.gm-history strong,.gm-summary code,.gm-summary dd {overflow-wrap:anywhere;}
+.gm-item small,.gm-history small {display:block;margin-top:3px;color:var(--text-secondary);}
+.gm-item[aria-pressed="true"] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);}
+.gm-item:hover {border-color:var(--accent);}
+.gm-summary dl {margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.gm-summary dl div {background:var(--bg-subtle);padding:10px 12px;border-radius:8px;min-width:0;}
+.gm-summary dt {color:var(--text-secondary);font-size:12px;margin-bottom:3px;}
+.gm-summary dd {margin:0;font-size:13px;font-weight:600;}
+.gm-history ul {list-style:none;padding:0;margin:0;}
+.gm-history li {padding:10px 0;border-top:1px solid var(--border-default);}
+.gm-detail .gm-meaning {line-height:1.6;}
+@container (max-width:640px) {
+  .gm-save-fields {grid-template-columns:minmax(0,1fr);}
+  .gm-summary dl {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .gm-detail-actions>* {width:100%;}
+}

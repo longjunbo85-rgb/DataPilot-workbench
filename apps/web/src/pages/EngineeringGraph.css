@@ -1,0 +1,30 @@
+.awf-editor {padding:11px;border-radius:10px;border:1px solid var(--border-default);background:var(--bg-subtle);}
+.awf-editor legend {padding-inline:5px;}
+.awf-link-error {font-size:12px;color:var(--danger-text);line-height:1.55;}
+.awf-pair-select {display:flex;align-items:end;gap:9px;flex-wrap:wrap;min-width:0;}
+.awf-pair-select>label {flex:1 1 72px;display:grid;gap:4px;font-size:12px;min-width:0;color:var(--text-secondary);}
+.awf-pair-select>label select {width:100%;height:37px;padding-inline:8px;}
+.awf-pair-select>span {align-self:end;line-height:37px;color:var(--accent-text);}
+.awf .awf-pair-select .btn {min-height:37px;}
+.awf-links:empty {display:none;}
+.awf-links .btn {font-variant-numeric:tabular-nums;}
+.awf-links .btn span span {padding-left:5px;color:var(--text-secondary);}
+.awf-flow {display:grid;gap:5px;grid-template-columns:minmax(0,1fr);min-width:0;}
+.awf-canvas {max-width:100%;overflow-x:auto;padding:3px 0;background-color:var(--bg-surface);
+  background-image:radial-gradient(color-mix(in srgb,var(--border-strong) 64%,transparent) .8px,transparent .9px);
+  background-size:14px 14px;border-radius:9px;border:1px solid var(--border-subtle);scrollbar-width:thin;}
+.awf-canvas:focus-visible {outline:3px solid var(--focus-ring);outline-offset:2px;}
+.awf-canvas svg {display:block;margin-inline:auto;max-width:none;}
+.awf-canvas svg.awf-fit {max-width:100%;height:auto;}
+.awf-canvas rect {fill:var(--bg-surface);stroke:var(--border-strong);stroke-width:1.25;}
+.awf-canvas text {fill:var(--text-primary);font:650 13px var(--font-mono);text-anchor:middle;}
+.awf-canvas .awf-node-state {font-family:inherit;font-size:10.5px;fill:var(--text-secondary);font-weight:500;}
+.awf-canvas g:is([data-state="当前"],[data-state="已通过"]) rect {fill:var(--accent-soft);stroke:var(--accent-text);}
+.awf-canvas g[data-state="当前"] rect {stroke-width:2.5;}
+.awf-canvas g:is([data-state="当前"],[data-state="已通过"]) text {fill:var(--accent-text);}
+.awf-canvas g:is([data-state="需复核"],[data-state="未通过"]) rect {stroke:var(--warning-text);}
+.awf-canvas g[data-state="等上游"] rect {stroke-dasharray:4 3;}
+.awf-frozen-grid {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:16px;}
+@container (max-width:710px){.awf-frozen-grid{grid-template-columns:minmax(0,1fr);gap:9px;}}
+@container (max-width:460px){.awf .awf-pair-select>.btn {flex:1 0 100%;min-height:40px;}
+.awf-pair-select>label select {height:42px;}.awf-links .btn {min-height:40px;}}

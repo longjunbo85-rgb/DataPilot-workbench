@@ -1,0 +1,393 @@
+{
+  "version": "datapilot.a08.series.v1",
+  "method": "Arithmetic-series formulas from A08 specification, not inferred from fixture or DataPilot results",
+  "unit": "fen",
+  "groups": [
+    {
+      "k": 1,
+      "countId": "A08-G01-COUNT",
+      "amountId": "A08-G01-AMOUNT",
+      "rows": 1000,
+      "amountFen": 50051000,
+      "categories": [
+        {
+          "key": "C1",
+          "count": 250,
+          "amountFen": 12475250
+        },
+        {
+          "key": "C2",
+          "count": 250,
+          "amountFen": 12500250
+        },
+        {
+          "key": "C3",
+          "count": 250,
+          "amountFen": 12525250
+        },
+        {
+          "key": "C4",
+          "count": 250,
+          "amountFen": 12550250
+        }
+      ],
+      "parts": [
+        {
+          "ordinal": 1,
+          "partition": null,
+          "rows": 1000,
+          "amountFen": 50051000,
+          "categories": [
+            {
+              "key": "C1",
+              "count": 250,
+              "amountFen": 12475250
+            },
+            {
+              "key": "C2",
+              "count": 250,
+              "amountFen": 12500250
+            },
+            {
+              "key": "C3",
+              "count": 250,
+              "amountFen": 12525250
+            },
+            {
+              "key": "C4",
+              "count": 250,
+              "amountFen": 12550250
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "countId": "A08-G02-COUNT",
+      "amountId": "A08-G02-AMOUNT",
+      "rows": 1000,
+      "amountFen": 50052000,
+      "categories": [
+        {
+          "key": "C1",
+          "count": 250,
+          "amountFen": 12475500
+        },
+        {
+          "key": "C2",
+          "count": 250,
+          "amountFen": 12500500
+        },
+        {
+          "key": "C3",
+          "count": 250,
+          "amountFen": 12525500
+        },
+        {
+          "key": "C4",
+          "count": 250,
+          "amountFen": 12550500
+        }
+      ],
+      "parts": [
+        {
+          "ordinal": 1,
+          "partition": null,
+          "rows": 1000,
+          "amountFen": 50052000,
+          "categories": [
+            {
+              "key": "C1",
+              "count": 250,
+              "amountFen": 12475500
+            },
+            {
+              "key": "C2",
+              "count": 250,
+              "amountFen": 12500500
+            },
+            {
+              "key": "C3",
+              "count": 250,
+              "amountFen": 12525500
+            },
+            {
+              "key": "C4",
+              "count": 250,
+              "amountFen": 12550500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "countId": "A08-G03-COUNT",
+      "amountId": "A08-G03-AMOUNT",
+      "rows": 1000,
+      "amountFen": 50053000,
+      "categories": [
+        {
+          "key": "C1",
+          "count": 250,
+          "amountFen": 12475750
+        },
+        {
+          "key": "C2",
+          "count": 250,
+          "amountFen": 12500750
+        },
+        {
+          "key": "C3",
+          "count": 250,
+          "amountFen": 12525750
+        },
+        {
+          "key": "C4",
+          "count": 250,
+          "amountFen": 12550750
+        }
+      ],
+      "parts": [
+        {
+          "ordinal": 1,
+          "partition": null,
+          "rows": 1000,
+          "amountFen": 50053000,
+          "categories": [
+            {
+              "key": "C1",
+              "count": 250,
+              "amountFen": 12475750
+            },
+            {
+              "key": "C2",
+              "count": 250,
+              "amountFen": 12500750
+            },
+            {
+              "key": "C3",
+              "count": 250,
+              "amountFen": 12525750
+            },
+            {
+              "key": "C4",
+              "count": 250,
+              "amountFen": 12550750
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "countId": "A08-G04-COUNT",
+      "amountId": "A08-G04-AMOUNT",
+      "rows": 1000,
+      "amountFen": 50054000,
+      "categories": [
+        {
+          "key": "C1",
+          "count": 250,
+          "amountFen": 12476000
+        },
+        {
+          "key": "C2",
+          "count": 250,
+          "amountFen": 12501000
+        },
+        {
+          "key": "C3",
+          "count": 250,
+          "amountFen": 12526000
+        },
+        {
+          "key": "C4",
+          "count": 250,
+          "amountFen": 12551000
+        }
+      ],
+      "parts": [
+        {
+          "ordinal": 1,
+          "partition": null,
+          "rows": 1000,
+          "amountFen": 50054000,
+          "categories": [
+            {
+              "key": "C1",
+              "count": 250,
+              "amountFen": 12476000
+            },
+            {
+              "key": "C2",
+              "count": 250,
+              "amountFen": 12501000
+            },
+            {
+              "key": "C3",
+              "count": 250,
+              "amountFen": 12526000
+            },
+            {
+              "key": "C4",
+              "count": 250,
+              "amountFen": 12551000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "countId": "A08-G05-COUNT",
+      "amountId": "A08-G05-AMOUNT",
+      "rows": 1000,
+      "amountFen": 50055000,
+      "categories": [
+        {
+          "key": "C1",
+          "count": 250,
+          "amountFen": 12476250
+        },
+        {
+          "key": "C2",
+          "count": 250,
+          "amountFen": 12501250
+        },
+        {
+          "key": "C3",
+          "count": 250,
+          "amountFen": 12526250
+        },
+        {
+          "key": "C4",
+          "count": 250,
+          "amountFen": 12551250
+        }
+      ],
+      "parts": [
+        {
+          "ordinal": 1,
+          "partition": null,
+          "rows": 1000,
+          "amountFen": 50055000,
+          "categories": [
+            {
+              "key": "C1",
+              "count": 250,
+              "amountFen": 12476250
+            },
+            {
+              "key": "C2",
+              "count": 250,
+              "amountFen": 12501250
+            },
+            {
+              "key": "C3",
+              "count": 250,
+              "amountFen": 12526250
+            },
+            {
+              "key": "C4",
+              "count": 250,
+              "amountFen": 12551250
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 6,
+      "countId": "A08-G06-COUNT",
+      "amountId": "A08-G06-AMOUNT",
+      "rows": 1000,
+      "amountFen": 50056000,
+      "categories": [
+        {
+          "key": "C1",
+          "count": 250,
+          "amountFen": 12476500
+        },
+        {
+          "key": "C2",
+          "count": 250,
+          "amountFen": 12501500
+        },
+        {
+          "key": "C3",
+          "count": 250,
+          "amountFen": 12526500
+        },
+        {
+          "key": "C4",
+          "count": 250,
+          "amountFen": 12551500
+        }
+      ],
+      "parts": [
+        {
+          "ordinal": 1,
+          "partition": "2026-01",
+          "rows": 500,
+          "amountFen": 12528000,
+          "categories": [
+            {
+              "key": "C1",
+              "count": 125,
+              "amountFen": 3113250
+            },
+            {
+              "key": "C2",
+              "count": 125,
+              "amountFen": 3125750
+            },
+            {
+              "key": "C3",
+              "count": 125,
+              "amountFen": 3138250
+            },
+            {
+              "key": "C4",
+              "count": 125,
+              "amountFen": 3150750
+            }
+          ]
+        },
+        {
+          "ordinal": 2,
+          "partition": "2026-02",
+          "rows": 500,
+          "amountFen": 37528000,
+          "categories": [
+            {
+              "key": "C1",
+              "count": 125,
+              "amountFen": 9363250
+            },
+            {
+              "key": "C2",
+              "count": 125,
+              "amountFen": 9375750
+            },
+            {
+              "key": "C3",
+              "count": 125,
+              "amountFen": 9388250
+            },
+            {
+              "key": "C4",
+              "count": 125,
+              "amountFen": 9400750
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total": {
+    "rows": 6000,
+    "amountFen": 300321000
+  }
+}

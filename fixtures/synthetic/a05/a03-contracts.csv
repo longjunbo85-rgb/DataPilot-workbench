@@ -1,0 +1,4 @@
+contract_id,subject_id,amount,start_day,state
+C01,A,100.00,2026-06-01,生效
+C02,A,50.00,2026-06-10,生效
+C03,B,0.00,2026-06-12,生效

@@ -1,0 +1,29 @@
+# 快速开始
+
+[返回首页](../README.md) · [English](quickstart.en.md) · [三个例子](examples.md)
+
+1. 在**全新目录**解压源码，用已安装的 Node.js 24.x 和 npm。本阶段使用 Windows、Node 24.16.0/npm 11.13.0 核验。用有匹配平台缓存的隔离目录执行下列离线命令（新机器空缓存不能离线安装；另从可靠来源获取确切锁定依赖，不附缓存）：
+
+   ```powershell
+   npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
+   npm.cmd run build
+   npm.cmd run typecheck
+   npm.cmd test
+   ```
+
+2. 打开完整工作台。只在新解压的开发副本、没有继承其他 DataPilot 配置、没有供应商密钥的环境执行。确认不存在指向旧数据的 DATAPILOT 配置或环境变量。下面为本次练习创建单独数据位置；它会写入本机文件型 SQLite，不是在网页上远程上传：
+
+   ```powershell
+   $env:DATAPILOT_DATA_ROOT = Join-Path (Get-Location) ('release-preview-data/' + [guid]::NewGuid())
+   $env:DATAPILOT_DB_FILE = Join-Path $env:DATAPILOT_DATA_ROOT 'db/datapilot.db'
+   $env:DATAPILOT_HOST = '127.0.0.1'
+   $env:DATAPILOT_PORT = '8787'
+   $env:DATAPILOT_ALLOW_NON_LOOPBACK = 'false'
+   npm.cmd start
+   ```
+
+   浏览器打开 **http://127.0.0.1:8787/**。端口占用改用另一空闲高端口，不要停止陌生进程。用 Ctrl+C 退出；不必删任何数据。此方式仅个人本机试验，不开公网或共享服务。当前阶段的主要浏览器验收用实际应用与合成内存库，不能据此宣称跨设备安装、真模型或生产数据通过。
+
+3. 界面首页可点「看一个核对例子」，或点「整理一张表」进入单表导入。查看第二个例子使用两张模拟名单。普通构建不写交付目录。单文件实验室另用 `npm.cmd run export:studio` 在新副本生成，和完整工作台不是一回事；不自动批准它或 Windows 运行包公开再发行。
+
+在其他系统的正常 Node 布局可用 `npm` 代替 `npm.cmd`，但本阶段未验其他系统与另一台 Windows。若 Windows 标准 Node 安装没有生成 npm.cmd，请先核对 npm 安装，不改系统权限或运行来历不明的命令。

@@ -1,0 +1,54 @@
+.ta-page,.ta-stack {min-width:0;overflow-wrap:anywhere;}
+.ta-stack {display:grid;grid-template-columns:minmax(0,1fr);gap:11px;}
+.ta-card {min-width:0;padding:15px 17px;}
+.ta-card h2 {font-size:17px;line-height:1.45;font-weight:650;margin:0;}
+.ta-card h3,.ta-pin h3 {font-size:14px;line-height:1.45;font-weight:650;}
+.ta-row,.ta-between,.ta-check,.ta-nav {display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;}
+.ta-between {justify-content:space-between;gap:7px 12px;}
+.ta-fit {width:fit-content;max-width:100%;}
+.ta-note,.ta-pin {font-size:12px;color:var(--text-secondary);line-height:1.6;}
+.ta-kicker {color:var(--accent-text);font-size:12px;font-weight:650;line-height:1.45;}
+.ta-link {font-size:12px;font-weight:650;color:var(--accent-text);}
+.ta-link:hover {text-decoration:underline;text-underline-offset:3px;}
+.ta-page :is(.input,.field,.alert,.btn),.ta-stack :is(.field,.input,.btn) {min-width:0;max-width:100%;}
+.ta-page select,.ta-stack select {width:100%;text-overflow:ellipsis;}
+.ta-grid,.ta-open-run {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:9px;min-width:0;}
+.ta-open-run {grid-template-columns:minmax(0,1fr) auto auto;}
+.ta-pin,.ta-permissions li,.ta-numbers>div {background:var(--bg-subtle);border:1px solid var(--border-subtle);padding:10px 12px;border-radius:9px;min-width:0;}
+.ta-pin h3 {color:var(--text-primary);}
+.ta-pin code,.ta-stack code {overflow-wrap:anywhere;}
+.ta-check {flex-wrap:nowrap;cursor:pointer;align-items:flex-start;font-size:13px;line-height:1.5;}
+.ta-check input {width:16px;height:16px;margin-top:2px;flex:none;accent-color:var(--accent);}
+.ta-nav {border:1px solid var(--border-default);border-radius:9px;background:var(--bg-surface);padding:4px;width:fit-content;}
+.ta-nav .btn {box-shadow:none;}
+.ta-nav [aria-current=page] {background:var(--accent-soft);color:var(--accent-text);border-color:transparent;}
+.ta-entry {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--border-default);border-radius:10px;
+  background:var(--bg-surface);gap:5px;padding:5px;max-width:640px;}
+.ta-tab {font:inherit;font-size:13px;font-weight:620;border:0;border-radius:7px;background:transparent;color:var(--text-secondary);
+  cursor:pointer;min-height:38px;padding:6px 8px;min-width:0;overflow-wrap:anywhere;}
+.ta-tab[aria-selected=true] {color:var(--accent-text);background:var(--accent-soft);}
+.ta-tab:hover {color:var(--text-primary);}
+.ta-statements,.ta-permissions {padding:0;margin:0;list-style:none;display:grid;gap:9px;min-width:0;}
+.ta-statement {padding:11px 13px;border:1px solid var(--border-subtle);border-radius:10px;display:grid;gap:8px;min-width:0;background:var(--bg-subtle);}
+.ta-statement>.badge {width:fit-content;}
+.ta-statement>p {font-size:14px;line-height:1.62;color:var(--text-primary);}
+.ta-statement[data-kind=missing] {background:var(--warning-soft);}
+.ta-numbers {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px;margin:0;min-width:0;}
+.ta-numbers>div {background:var(--bg-surface);display:grid;gap:4px;align-content:start;}
+.ta-numbers dt,.ta-numbers small {font-size:12px;color:var(--text-secondary);}
+.ta-numbers small {font-size:11px;}
+.ta-numbers dd {font-size:20px;line-height:1.35;font-weight:660;font-variant-numeric:tabular-nums;color:var(--accent-text);}
+.ta-numbers .btn {width:fit-content;max-width:100%;}
+.ta-permissions {grid-template-columns:repeat(auto-fit,minmax(min(176px,100%),1fr));}
+.ta-permissions li {display:grid;gap:3px;font-size:12px;}
+.ta-permissions code {font-size:11px;color:var(--text-secondary);}
+@media(max-width:540px) {
+  .ta-card {padding:12px;}
+  .ta-page :is(.btn,.input),.ta-stack .input {min-height:40px;}
+  .ta-entry {gap:3px;}
+  .ta-tab {font-size:12px;padding:5px 2px;}
+  .ta-open-run {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ta-open-run>.field {grid-column:1/-1;}
+  .ta-numbers {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:360px) {.ta-grid {grid-template-columns:minmax(0,1fr);}.ta-numbers dd {font-size:17px;}}

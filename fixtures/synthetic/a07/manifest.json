@@ -1,0 +1,62 @@
+{
+  "version": "a07-v1",
+  "encoding": "UTF-8",
+  "timezone": "Asia/Shanghai",
+  "generator": "manual-a03-oracle-v1",
+  "files": [
+    {
+      "name": "units.csv",
+      "table": "units",
+      "ordinal": 1,
+      "rows": 2,
+      "bytes": 64,
+      "sha256": "839ca0be66ea389773265faba51164d96470e35bfd65d35f94d24d3d53bc1366",
+      "columns": [
+        "subject_id",
+        "subject_name"
+      ]
+    },
+    {
+      "name": "funding.csv",
+      "table": "funding",
+      "ordinal": 1,
+      "rows": 3,
+      "bytes": 118,
+      "sha256": "47f7e7e5b6e933a79ad2d23e9003fe889a52ba320ff81f0936f3c8a7c006addc",
+      "columns": [
+        "contract_id",
+        "subject_id",
+        "amount",
+        "start_day"
+      ]
+    },
+    {
+      "name": "receipts_part_001of002.csv",
+      "table": "receipts",
+      "ordinal": 1,
+      "rows": 2,
+      "bytes": 89,
+      "sha256": "6d1736c14391a5d57a155492ad1707f8fff3c3cf2eabfcd60f1b97a82dfbf536",
+      "columns": [
+        "receipt_id",
+        "contract_id",
+        "amount",
+        "paid_day"
+      ]
+    },
+    {
+      "name": "receipts_part_002of002.csv",
+      "table": "receipts",
+      "ordinal": 2,
+      "rows": 2,
+      "bytes": 89,
+      "sha256": "c4bbcb3674028e256c801c1a81775a824f46f11248242a3b9f8f8961bddce6d3",
+      "columns": [
+        "paid_day",
+        "amount",
+        "contract_id",
+        "receipt_id"
+      ]
+    }
+  ]
+}

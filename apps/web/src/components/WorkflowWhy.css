@@ -1,0 +1,6 @@
+.workflow-why{min-width:0;margin:12px 0;padding:0 12px;border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--bg-subtle);color:var(--text-primary);overflow-wrap:anywhere}
+.workflow-why>summary{cursor:pointer;font-weight:650;padding:10px 0;color:var(--accent-text);line-height:1.5}
+.workflow-why[open]{padding-bottom:12px}.workflow-why .workflow-why-source{margin:0 0 8px;color:var(--text-secondary);font-size:12px}
+.workflow-why>dl{margin:0 0 10px}.workflow-why>dl>div{display:grid;grid-template-columns:3.3em 1fr;gap:6px;align-items:start;margin:4px 0}.workflow-why dt{font-weight:650}.workflow-why dd,.workflow-why dt{margin:0;font-size:14px;line-height:1.6}
+.workflow-why>p{max-width:70ch;margin:8px 0;font-size:13px;line-height:1.6;color:var(--text-secondary)}.workflow-why>button{cursor:pointer;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg-surface);color:var(--accent-text);padding:5px 9px;font:inherit}
+.workflow-why>summary:focus-visible,.workflow-why>button:focus-visible,.workflow-why>a:focus-visible,[data-p06-target]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.workflow-why>a{color:var(--accent-text);text-underline-offset:3px}

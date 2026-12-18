@@ -1,0 +1,52 @@
+.pa-modes {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  flex: none;
+}
+.pa-modes button {
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 8px 4px;
+  background: transparent;
+  cursor: pointer;
+}
+.pa-modes button[aria-pressed=true] {
+  color: var(--accent-text);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-surface);
+}
+.pa-rights, .pa .pa-grant {
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+.pa-rights { display: grid; gap: 6px; }
+.pa-rights small { color: var(--text-secondary); font-size: 11px; }
+.pa-rights strong { display: inline-flex; gap: 5px; align-items: center; }
+.pa-rights strong svg { color: var(--accent); }
+.pa-rights.is-held { background: var(--warning-soft); }
+.pa-rights.is-held :is(strong, strong svg) { color: var(--warning-text); }
+.pa .pa-grant {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.pa-rights .pa-grant { background: var(--bg-surface); }
+.pa .pa-grant input { flex: none; margin: 3px 0 0; }
+.pa-control-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.pa .pa-end { margin-inline-start: auto; color: var(--danger-text); }
+.pa-log li:is([data-kind=paused],[data-kind=revoked])::before { background: var(--warning); }
+.pa-log li:is([data-kind=granted],[data-kind=resumed])::before { background: var(--accent); }

@@ -1,0 +1,492 @@
+{
+  "format": "datapilot.a08.rules.v1",
+  "kind": "reference-only",
+  "rules": [
+    {
+      "table": "dim_g01",
+      "grain": "one category",
+      "checks": [
+        {
+          "rule": "not-empty",
+          "columns": [
+            "category_id",
+            "label"
+          ]
+        },
+        {
+          "rule": "unique",
+          "columns": [
+            "category_id"
+          ]
+        },
+        {
+          "rule": "domain",
+          "column": "category_id",
+          "allowed": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ]
+        },
+        {
+          "rule": "coverage",
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "table": "fact_g01",
+      "grain": "one source fact",
+      "checks": [
+        {
+          "rule": "not-empty",
+          "columns": [
+            "fact_id",
+            "category_id",
+            "biz_day",
+            "amount"
+          ]
+        },
+        {
+          "rule": "unique",
+          "columns": [
+            "fact_id"
+          ]
+        },
+        {
+          "rule": "foreign-key",
+          "column": "category_id",
+          "references": {
+            "table": "dim_g01",
+            "column": "category_id"
+          }
+        },
+        {
+          "rule": "business-date",
+          "column": "biz_day",
+          "format": "YYYY-MM-DD",
+          "timezone": "Asia/Shanghai"
+        },
+        {
+          "rule": "exact-decimal",
+          "column": "amount",
+          "minimum": "0.01",
+          "scale": 2,
+          "unit": "yuan",
+          "rounding": "reject-extra-decimals"
+        },
+        {
+          "rule": "coverage",
+          "rows": 1000,
+          "declaredParts": null
+        }
+      ]
+    },
+    {
+      "table": "dim_g02",
+      "grain": "one category",
+      "checks": [
+        {
+          "rule": "not-empty",
+          "columns": [
+            "category_id",
+            "label"
+          ]
+        },
+        {
+          "rule": "unique",
+          "columns": [
+            "category_id"
+          ]
+        },
+        {
+          "rule": "domain",
+          "column": "category_id",
+          "allowed": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ]
+        },
+        {
+          "rule": "coverage",
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "table": "fact_g02",
+      "grain": "one source fact",
+      "checks": [
+        {
+          "rule": "not-empty",
+          "columns": [
+            "fact_id",
+            "category_id",
+            "biz_day",
+            "amount"
+          ]
+        },
+        {
+          "rule": "unique",
+          "columns": [
+            "fact_id"
+          ]
+        },
+        {
+          "rule": "foreign-key",
+          "column": "category_id",
+          "references": {
+            "table": "dim_g02",
+            "column": "category_id"
+          }
+        },
+        {
+          "rule": "business-date",
+          "column": "biz_day",
+          "format": "YYYY-MM-DD",
+          "timezone": "Asia/Shanghai"
+        },
+        {
+          "rule": "exact-decimal",
+          "column": "amount",
+          "minimum": "0.01",
+          "scale": 2,
+          "unit": "yuan",
+          "rounding": "reject-extra-decimals"
+        },
+        {
+          "rule": "coverage",
+          "rows": 1000,
+          "declaredParts": null
+        }
+      ]
+    },
+    {
+      "table": "dim_g03",
+      "grain": "one category",
+      "checks": [
+        {
+          "rule": "not-empty",
+          "columns": [
+            "category_id",
+            "label"
+          ]
+        },
+        {
+          "rule": "unique",
+          "columns": [
+            "category_id"
+          ]
+        },
+        {
+          "rule": "domain",
+          "column": "category_id",
+          "allowed": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ]
+        },
+        {
+          "rule": "coverage",
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "table": "fact_g03",
+      "grain": "one source fact",
+      "checks": [
+        {
+          "rule": "not-empty",
+          "columns": [
+            "fact_id",
+            "category_id",
+            "biz_day",
+            "amount"
+          ]
+        },
+        {
+          "rule": "unique",
+          "columns": [
+            "fact_id"
+          ]
+        },
+        {
+          "rule": "foreign-key",
+          "column": "category_id",
+          "references": {
+            "table": "dim_g03",
+            "column": "category_id"
+          }
+        },
+        {
+          "rule": "business-date",
+          "column": "biz_day",
+          "format": "YYYY-MM-DD",
+          "timezone": "Asia/Shanghai"
+        },
+        {
+          "rule": "exact-decimal",
+          "column": "amount",
+          "minimum": "0.01",
+          "scale": 2,
+          "unit": "yuan",
+          "rounding": "reject-extra-decimals"
+        },
+        {
+          "rule": "coverage",
+          "rows": 1000,
+          "declaredParts": null
+        }
+      ]
+    },
+    {
+      "table": "dim_g04",
+      "grain": "one category",
+      "checks": [
+        {
+          "rule": "not-empty",
+          "columns": [
+            "category_id",
+            "label"
+          ]
+        },
+        {
+          "rule": "unique",
+          "columns": [
+            "category_id"
+          ]
+        },
+        {
+          "rule": "domain",
+          "column": "category_id",
+          "allowed": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ]
+        },
+        {
+          "rule": "coverage",
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "table": "fact_g04",
+      "grain": "one source fact",
+      "checks": [
+        {
+          "rule": "not-empty",
+          "columns": [
+            "fact_id",
+            "category_id",
+            "biz_day",
+            "amount"
+          ]
+        },
+        {
+          "rule": "unique",
+          "columns": [
+            "fact_id"
+          ]
+        },
+        {
+          "rule": "foreign-key",
+          "column": "category_id",
+          "references": {
+            "table": "dim_g04",
+            "column": "category_id"
+          }
+        },
+        {
+          "rule": "business-date",
+          "column": "biz_day",
+          "format": "YYYY-MM-DD",
+          "timezone": "Asia/Shanghai"
+        },
+        {
+          "rule": "exact-decimal",
+          "column": "amount",
+          "minimum": "0.01",
+          "scale": 2,
+          "unit": "yuan",
+          "rounding": "reject-extra-decimals"
+        },
+        {
+          "rule": "coverage",
+          "rows": 1000,
+          "declaredParts": null
+        }
+      ]
+    },
+    {
+      "table": "dim_g05",
+      "grain": "one category",
+      "checks": [
+        {
+          "rule": "not-empty",
+          "columns": [
+            "category_id",
+            "label"
+          ]
+        },
+        {
+          "rule": "unique",
+          "columns": [
+            "category_id"
+          ]
+        },
+        {
+          "rule": "domain",
+          "column": "category_id",
+          "allowed": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ]
+        },
+        {
+          "rule": "coverage",
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "table": "fact_g05",
+      "grain": "one source fact",
+      "checks": [
+        {
+          "rule": "not-empty",
+          "columns": [
+            "fact_id",
+            "category_id",
+            "biz_day",
+            "amount"
+          ]
+        },
+        {
+          "rule": "unique",
+          "columns": [
+            "fact_id"
+          ]
+        },
+        {
+          "rule": "foreign-key",
+          "column": "category_id",
+          "references": {
+            "table": "dim_g05",
+            "column": "category_id"
+          }
+        },
+        {
+          "rule": "business-date",
+          "column": "biz_day",
+          "format": "YYYY-MM-DD",
+          "timezone": "Asia/Shanghai"
+        },
+        {
+          "rule": "exact-decimal",
+          "column": "amount",
+          "minimum": "0.01",
+          "scale": 2,
+          "unit": "yuan",
+          "rounding": "reject-extra-decimals"
+        },
+        {
+          "rule": "coverage",
+          "rows": 1000,
+          "declaredParts": null
+        }
+      ]
+    },
+    {
+      "table": "dim_g06",
+      "grain": "one category",
+      "checks": [
+        {
+          "rule": "not-empty",
+          "columns": [
+            "category_id",
+            "label"
+          ]
+        },
+        {
+          "rule": "unique",
+          "columns": [
+            "category_id"
+          ]
+        },
+        {
+          "rule": "domain",
+          "column": "category_id",
+          "allowed": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ]
+        },
+        {
+          "rule": "coverage",
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "table": "fact_g06",
+      "grain": "one source fact",
+      "checks": [
+        {
+          "rule": "not-empty",
+          "columns": [
+            "fact_id",
+            "category_id",
+            "biz_day",
+            "amount"
+          ]
+        },
+        {
+          "rule": "unique",
+          "columns": [
+            "fact_id"
+          ]
+        },
+        {
+          "rule": "foreign-key",
+          "column": "category_id",
+          "references": {
+            "table": "dim_g06",
+            "column": "category_id"
+          }
+        },
+        {
+          "rule": "business-date",
+          "column": "biz_day",
+          "format": "YYYY-MM-DD",
+          "timezone": "Asia/Shanghai"
+        },
+        {
+          "rule": "exact-decimal",
+          "column": "amount",
+          "minimum": "0.01",
+          "scale": 2,
+          "unit": "yuan",
+          "rounding": "reject-extra-decimals"
+        },
+        {
+          "rule": "coverage",
+          "rows": 1000,
+          "declaredParts": 2
+        }
+      ]
+    }
+  ]
+}
