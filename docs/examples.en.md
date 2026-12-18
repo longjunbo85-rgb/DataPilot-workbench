@@ -1,6 +1,6 @@
 # Three synthetic workflows
 
-[Home](../README.en.md) · [中文](examples.md) · [Step-by-step guide and files](../examples/workbench/README.en.md)
+[Home](../README.en.md) · [中文](examples.md) · [Browser steps and data](../examples/workbench/README.en.md) · [Three commands and deliberate failure cases](../examples/workbench/CLI.en.md)
 
 1. **One-sheet check**: preview exact duplicates without losing conflicting IDs; zero is not a blank.
 2. **Two-sheet reconciliation**: preserve leading zeros, isolate blank and duplicate keys, and trace both source rows.

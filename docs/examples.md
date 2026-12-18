@@ -1,6 +1,6 @@
 # 三个业务例子（全部合成）
 
-[返回首页](../README.md) · [English](examples.en.md) · [逐步操作和数据](../examples/workbench/README.md)
+[返回首页](../README.md) · [English](examples.en.md) · [网页操作和数据](../examples/workbench/README.md) · [三条命令和故意失败的反例](../examples/workbench/CLI.md)
 
 1. **单表找错**：预约表中的完全重复可安全预览删除；同号冲突要保留给人判断；金额 0 不等于缺失。
 2. **双表找差异**：对比报名与签到，验证前导零、空键、重复键，点回两份原表的物理行。

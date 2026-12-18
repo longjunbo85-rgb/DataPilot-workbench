@@ -2,7 +2,7 @@
 
 [返回首页](../README.md) · [English](quickstart.en.md) · [三个例子](examples.md)
 
-1. 在**全新目录**解压源码，用已安装的 Node.js 24.x 和 npm。本阶段使用 Windows、Node 24.16.0/npm 11.13.0 核验。用有匹配平台缓存的隔离目录执行下列离线命令（新机器空缓存不能离线安装；另从可靠来源获取确切锁定依赖，不附缓存）：
+1. 在**全新目录**解压源码，用已安装的 Node.js 24.x 和 npm。公开固定提交已在 Windows（Node 24.16.0/npm 11.13.0）及独立 Debian 13 x64（Node 24.24.0/npm 11.21.3）复建。用有匹配平台缓存的隔离目录执行下列离线命令：
 
    ```powershell
    npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
@@ -10,6 +10,8 @@
    npm.cmd run typecheck
    npm.cmd test
    ```
+
+   没有缓存的干净环境，可在你明确允许联网时把第一行的 Windows 命令改成：`npm.cmd ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/`。它只从 npm 官方公共源取得锁定的依赖、禁用安装脚本。不随源码附带运行时或缓存。其他三条命令无需联网。在 Debian 用 `npm` 代替 `npm.cmd`。
 
 2. 打开完整工作台。只在新解压的开发副本、没有继承其他 DataPilot 配置、没有供应商密钥的环境执行。确认不存在指向旧数据的 DATAPILOT 配置或环境变量。下面为本次练习创建单独数据位置；它会写入本机文件型 SQLite，不是在网页上远程上传：
 
@@ -26,4 +28,4 @@
 
 3. 界面首页可点「看一个核对例子」，或点「整理一张表」进入单表导入。查看第二个例子使用两张模拟名单。普通构建不写交付目录。单文件实验室另用 `npm.cmd run export:studio` 在新副本生成，和完整工作台不是一回事；不自动批准它或 Windows 运行包公开再发行。
 
-在其他系统的正常 Node 布局可用 `npm` 代替 `npm.cmd`，但本阶段未验其他系统与另一台 Windows。若 Windows 标准 Node 安装没有生成 npm.cmd，请先核对 npm 安装，不改系统权限或运行来历不明的命令。
+独立 Debian 构建不代表所有 Linux 或 macOS 版本已验；第二台 Windows 仍未验证。若 Windows 标准 Node 安装没有生成 npm.cmd，请先核对 npm 安装，不改系统权限或运行来历不明的命令。
