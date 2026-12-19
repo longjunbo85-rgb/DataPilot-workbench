@@ -1,0 +1,22 @@
+.app-shell{--accent:#5156d4;--accent-hover:#4145b7;--accent-soft:#7977f51c;--accent-text:#625ce3;--radius-md:8px;--radius-lg:14px}
+.app-shell .sidenav{background:linear-gradient(165deg,#202743,#151a2e);--accent:#b9baff;--accent-text:#dedfff}
+.app-shell .nav-item.is-active{background:#575cdc;color:white}
+.app-shell .nav-item.is-active:before,.app-shell .sidenav:after{display:none}
+.app-shell .nav-item{border-radius:8px;margin-bottom:3px;min-height:36px}
+.app-shell .nav-section{padding-top:20px;color:#a4adcc}
+.studio-return{display:flex;align-items:center;gap:5px;color:var(--accent-text);background:var(--accent-soft);padding:6px 10px;border-radius:9px;white-space:nowrap}
+.app-shell .card,.launch-grid a{border-radius:14px;border:1px solid var(--border-default);box-shadow:0 3px 12px #232a4806}
+.app-shell .pro-head{align-items:center}
+.app-shell .pro-head .eyebrow{display:none}
+.app-shell .pro-head h1,.app-shell .project-header h1{font-size:26px;letter-spacing:0}
+.launch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-bottom:16px}
+.launch-grid a.btn,.launch-grid a{background:var(--bg-surface);padding:18px;display:grid;height:auto;grid-template-columns:auto 1fr;text-align:left;gap:5px 11px;color:var(--text-primary);font-size:15px;font-weight:600;white-space:normal}
+.launch-grid a svg{grid-row:span 2;width:36px;height:36px;background:#7166ed1c;color:#7668eb;padding:8px;border-radius:10px}
+.launch-grid a:nth-child(2) svg{color:#14a38d;background:#14a38d17}
+.launch-grid a:nth-child(3) svg{color:#ce8422;background:#ed962319}
+.launch-grid a:nth-child(4) svg{color:#4784db;background:#4686de19}
+.launch-grid small{font-size:12px;font-weight:400;color:var(--text-secondary)}
+.launch-grid a:hover{border-color:#8586f0;box-shadow:0 5px 20px #655fcc17}
+@media(max-width:860px){.studio-return span{display:none}.studio-return{padding:5px}.launch-grid{grid-template-columns:1fr 1fr;gap:8px}.launch-grid a.btn,.launch-grid a{display:flex;flex-wrap:wrap;padding:10px;font-size:13px;justify-content:start}.launch-grid small{display:none}}
+.app-shell .sidenav:not(.is-collapsed) .sidenav-scroll::after{display:none}.app-shell details>summary.card-header{cursor:pointer;font-weight:600}.app-shell details:not([open])>summary:after{content:"展开";color:var(--text-secondary)}
+.app-shell .tools-list{display:grid;gap:10px}.app-shell .tools-list a{color:var(--accent-text)}

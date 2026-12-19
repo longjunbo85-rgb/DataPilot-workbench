@@ -1,7 +1,21 @@
 const el=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
-const icons={"grid":"▦","book":"▥","link":"↗","table":"▤","clock":"◷","arrow":"→","export":"↓","import":"↑","star":"✦","code":"‹›","sun":"☼","moon":"◔","ok":"✓","warn":"!"};
-const icon=k=>'<span class="review-symbol" aria-hidden="true">'+(icons[k]??'')+'</span>';
+const icons={
+ grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ book:'M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3z M12 6v15',
+ link:'M3 3h6v6H3z M15 15h6v6h-6z M6 9v9h9 M15 3h6v6h-6z M9 6h6',
+ table:'M3 4h18v16H3z M3 10h18 M10 10v10 M3 15h18',
+ clock:'M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v5l4 3',
+ arrow:'M4 12h16m-6-6 6 6-6 6',
+ export:'M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5',
+ import:'M12 16V4m-5 5 5-5 5 5 M4 15v5h16v-5',
+ star:'M10 3Q9 11 2 12Q9 13 10 21Q11 13 18 12Q11 11 10 3 M19 2v6 M16 5h6',
+ code:'M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18',
+ sun:'M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5 19 19 M5 19l1.5-1.5 M17.5 6.5 19 5 M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0',
+ moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12',
+ ok:'m5 12 5 5L20 6',warn:'M12 3 2 20h20L12 3 M12 9v4 M12 16v.2'
+};
+const icon=k=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
 const btn=(a,t,k='',cls='')=>`<button class="${cls}" data-a="${a}">${k?icon(k):''}${t}</button>`;
 const option=(v,t,current)=>`<option value="${esc(v)}" ${v===current?'selected':''}>${esc(t)}</option>`;
 const table=(heads,rows,active=-1)=>`<div class="scroll"><table><thead><tr>${heads.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${rows.map((row,i)=>(i===active?'<tr class="is-current">':'<tr>')+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
@@ -19,7 +33,7 @@ function theme(dark){
 function initNavigation(){
  el('nav').innerHTML='<label>工作区</label>'+btn('home','指标核对','grid')+btn('data','原始数据','table')+btn('sql','计算逻辑','code')+btn('history','版本记录','clock')+
  '<label>探索</label>'+btn('assistant','核对助手','star')+btn('learn','实训练习','book')+btn('restore','重载成果','link')+
- (online?'<a class="btn" href="/help.html#ledger" target="_blank" rel="noopener">'+icon('book')+'使用说明</a><a class="btn" href="/">'+icon('arrow')+'项目工作台</a>':'');
+ (online?'<a class="btn" href="/help.html#ledger" target="_blank" rel="noopener">'+icon('book')+'使用说明</a><a class="btn" href="/professional">'+icon('arrow')+'项目工作台</a>':'');
  for(const b of el('nav').querySelectorAll('button')){
   if(['home','learn','restore'].includes(b.dataset.a))continue;
   b.setAttribute('aria-haspopup','dialog'); b.setAttribute('aria-expanded','false');
@@ -93,7 +107,7 @@ function foldGuide(value){
  el('case-body').hidden=value;focusQuietly(b);
 }
 function setNavState(){
- const projectLink=el('nav').querySelector('a[href="/"]');
+ const projectLink=el('nav').querySelector('a[href="/professional"]');
  if(projectLink){
   projectLink.target=s.mode==='imported'?'_blank':'_self';projectLink.rel='noopener';
   projectLink.title=s.mode==='imported'?'在新标签页打开，保留当前快照':'返回项目工作台';

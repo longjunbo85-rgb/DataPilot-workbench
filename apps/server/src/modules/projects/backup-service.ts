@@ -92,7 +92,9 @@ const SENSITIVE_KEY_PATTERN = /password|passwd|secret|token|api[_-]?key|credenti
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
+import {STUDIO_PATH,STUDIO_MAX,collectStudio,studioDescriptor,decodeStudio,restoreStudio,type StudioPack} from '../../r3-store/portable.js';
 interface ParsedBackup {
+  studio?:StudioPack;
   manifest: BackupManifest;
   knowledge?: KnowledgeSnapshot;
   wikiPortable?: WikiPortable;
@@ -412,6 +414,8 @@ function validateManifest(raw: unknown, currentSchemaVersion: number): BackupMan
   }
   const workflowHistory = validateWorkflowHistoryDescriptor(raw.workflowHistory);
   if (workflowHistory && Number(raw.schemaVersion) < 12) throw invalid('工作流回执不支持此数据库版本');
+  const studio=studioDescriptor(raw.studio);
+  if(studio&&(Number(raw.schemaVersion)<23||raw.scope!==undefined||!assets))throw invalid('Studio 模块必须与同包的资产版本清单一同恢复。');
   const wikiPortable=validateWikiPortableDescriptor(raw.wikiPortable);
   if(wikiPortable&&Number(raw.schemaVersion)<18)throw invalid('Wiki 便携证据要求来源 schema v18 或更高版本。','wikiPortable');
   if(raw.scope!==undefined&&raw.scope!=='configuration'&&raw.scope!=='wiki-portable')throw invalid('备份范围无效','scope');
@@ -428,7 +432,7 @@ function validateManifest(raw: unknown, currentSchemaVersion: number): BackupMan
     formatVersion: BACKUP_FORMAT_VERSION,
     generatedAt: raw.generatedAt,
     ...(raw.scope==='configuration'||raw.scope==='wiki-portable'?{scope:raw.scope}:{}),
-    ...(wikiPortable?{wikiPortable}:{}),
+    ...(wikiPortable?{wikiPortable}:{}), ...(studio?{studio}:{}),
     appVersion: raw.appVersion,
     schemaVersion: Number(raw.schemaVersion),
     projectId: raw.projectId,
@@ -536,7 +540,7 @@ function parseBackup(buffer: Buffer, currentSchemaVersion: number): ParsedBackup
     assetExpected.set(part.archivePath, { sha256: part.sha256 });
   }
   let knowledge: KnowledgeSnapshot | undefined;
-  let wikiPortable:WikiPortable|undefined;
+  let wikiPortable:WikiPortable|undefined,studio:StudioPack|undefined;
   let publicationHistory: ReturnType<typeof decodeHistory> | undefined;
   let etlHistory: ReturnType<typeof decodeEtlHistory> | undefined;
   let qualityHistory: ReturnType<typeof decodeQualityHistory> | undefined;
@@ -555,7 +559,7 @@ function parseBackup(buffer: Buffer, currentSchemaVersion: number): ParsedBackup
   }
 
   const artifactEntries=new Map<string,IZipEntry>();
-  if(manifest.metricArtifacts||manifest.omittedMetricArtifacts||manifest.wikiPortable){
+  if(manifest.studio||manifest.metricArtifacts||manifest.omittedMetricArtifacts||manifest.wikiPortable){
     const size=entries.reduce((n,e)=>n+Number(e.header.size),0);
     if(!Number.isSafeInteger(size)||size>RESTORE_TOTAL_BYTES)throw tooLarge('备份全部内容展开后超过 80 MiB');
     for(const e of entries)if(e.entryName.startsWith(ARTIFACT_PREFIX)){
@@ -583,6 +587,10 @@ function parseBackup(buffer: Buffer, currentSchemaVersion: number): ParsedBackup
     const entryName = entry.entryName;
     if (entryName.includes('\0') || entryName.includes('\\')) {
       throw invalid('备份包含非法路径分隔符');
+    }
+    if(entryName===STUDIO_PATH){
+      if(!manifest.studio||studio)throw invalid('Studio 附件重复或未声明。');
+      studio=decodeStudio(readZipEntry(entry,STUDIO_MAX,'Studio 历史'),manifest.studio,manifest.projectId); continue;
     }
     if(entryName===WIKI_PORTABLE_PATH){
       if(!manifest.wikiPortable||wikiPortable)throw invalid('Wiki 便携附件重复或未在清单中声明','wikiPortable');
@@ -688,6 +696,7 @@ function parseBackup(buffer: Buffer, currentSchemaVersion: number): ParsedBackup
     throw invalid('备份资产文件缺失或数量不一致', 'assets');
   }
 
+  if(manifest.studio&&!studio)throw invalid('缺少 Studio 对象历史。');
   if(manifest.wikiPortable&&!wikiPortable)throw invalid('备份缺少 Wiki 便携附件','wikiPortable');
   if (manifest.knowledge && !knowledge) throw invalid('备份缺少知识与关系文件');
   if (manifest.history && !publicationHistory) throw invalid('备份缺少历史指标归档');
@@ -709,7 +718,7 @@ function parseBackup(buffer: Buffer, currentSchemaVersion: number): ParsedBackup
   }
 
   return {
-    manifest, knowledge, wikiPortable, publicationHistory: publicationHistory ?? [], etlHistory: etlHistory ?? [],
+    manifest, knowledge, wikiPortable, studio, publicationHistory: publicationHistory ?? [], etlHistory: etlHistory ?? [],
     qualityHistory: qualityHistory ?? [],
     trainingHistory: trainingHistory ?? [],
     workflowHistory: workflowHistory ?? [],
@@ -722,7 +731,7 @@ function parseBackup(buffer: Buffer, currentSchemaVersion: number): ParsedBackup
       content: files.get(file.path) as Buffer
     })),
     assetFiles,
-    totalBytes: totalBytes + assetBytes + (manifest.wikiPortable?.sizeBytes ?? 0) + (manifest.knowledge?.sizeBytes ?? 0) + (manifest.history?.sizeBytes ?? 0) + (manifest.etlHistory?.sizeBytes ?? 0) + (manifest.qualityHistory?.sizeBytes ?? 0) + (manifest.trainingHistory?.sizeBytes ?? 0) + (manifest.workflowHistory?.sizeBytes ?? 0) + (manifest.metricHistory?.sizeBytes ?? 0) + (manifest.ruleArchive?.sizeBytes ?? 0) + (manifest.draftArchive?.sizeBytes ?? 0) + (manifest.metricArtifacts?.sizeBytes??0) + (manifest.metricArtifacts?.totalBytes??0) + (omitted?.sizeBytes??0)
+    totalBytes: totalBytes + assetBytes + (manifest.studio?.sizeBytes??0) + (manifest.wikiPortable?.sizeBytes ?? 0) + (manifest.knowledge?.sizeBytes ?? 0) + (manifest.history?.sizeBytes ?? 0) + (manifest.etlHistory?.sizeBytes ?? 0) + (manifest.qualityHistory?.sizeBytes ?? 0) + (manifest.trainingHistory?.sizeBytes ?? 0) + (manifest.workflowHistory?.sizeBytes ?? 0) + (manifest.metricHistory?.sizeBytes ?? 0) + (manifest.ruleArchive?.sizeBytes ?? 0) + (manifest.draftArchive?.sizeBytes ?? 0) + (manifest.metricArtifacts?.sizeBytes??0) + (manifest.metricArtifacts?.totalBytes??0) + (omitted?.sizeBytes??0)
   };
 }
 
@@ -779,7 +788,7 @@ export class ProjectBackupService {
     const includeAssets=scope!=='configuration'&&!wikiOnly,complete=scope==='project';
     // One transaction holds asset versions, knowledge, definitions, audit and receipt metadata.
     const {project,schemaVersion,collectedAssets,knowledge,history,etlHistory,qualityHistory,trainingHistory,
-      workflowHistory,metricHistory,ruleArchive,draftArchive,metricArtifacts,omissions,wikiPortable}=withReadTransaction(this.db,()=>{
+      workflowHistory,metricHistory,ruleArchive,draftArchive,metricArtifacts,omissions,wikiPortable,studio}=withReadTransaction(this.db,()=>{
       const src=this.artifactSource(projectId),project=this.getProject(projectId),schemaVersion=this.currentSchemaVersion();
       const collectedAssets=includeAssets?this.assetPort?.collect(projectId):undefined;
       const manifest=collectedAssets?.manifest,scan=coldDataOnly||!includeAssets?{bytes:0,count:0}:this.storage.estimateFiles(src.dir);
@@ -798,7 +807,7 @@ export class ProjectBackupService {
       const ruleArchive=includeAssets?collectRuleArchive(this.db,this.storage,projectId,src.dir,schemaVersion,manifest):null;
       const draftArchive=includeAssets?collectDraftArchive(this.db,this.storage,projectId,src.dir,schemaVersion,manifest):null;
       return {project,schemaVersion,collectedAssets,knowledge,history,etlHistory,qualityHistory,trainingHistory,workflowHistory,
-        metricHistory,ruleArchive,draftArchive,metricArtifacts,omissions,wikiPortable};
+        metricHistory,ruleArchive,draftArchive,metricArtifacts,omissions,wikiPortable,studio:complete&&includeAssets&&!coldDataOnly&&schemaVersion>=23&&collectedAssets?collectStudio(this.db,projectId):undefined};
     });
     const scan=includeAssets&&!coldDataOnly?this.storage.scanFiles(project.directoryName):{files:[],excludedSensitiveFiles:0};
     if (knowledge && knowledge.byteLength > MAX_RESTORE_FILE_BYTES) {
@@ -808,7 +817,7 @@ export class ProjectBackupService {
       formatVersion: BACKUP_FORMAT_VERSION,
       generatedAt: new Date().toISOString(),
       ...(scope==='configuration'||wikiOnly?{scope}:{}),
-      ...(wikiPortable?{wikiPortable:wikiPortable.descriptor}:{}),
+      ...(wikiPortable?{wikiPortable:wikiPortable.descriptor}:{}), ...(studio?{studio:studio.descriptor}:{}),
       appVersion: SERVER_VERSION,
       schemaVersion,
       projectId: project.id,
@@ -853,7 +862,7 @@ export class ProjectBackupService {
     function add(name:string,content:Buffer){
 
       bytesToUnpack+=content.byteLength;
-      if((metricArtifacts||omissions||wikiPortable)&&bytesToUnpack>RESTORE_TOTAL_BYTES){
+      if((studio||metricArtifacts||omissions||wikiPortable)&&bytesToUnpack>RESTORE_TOTAL_BYTES){
         if(metricArtifacts)artifactLarge('全量备份展开后超过 80 MiB');
         throw tooLarge('精简备份展开后仍超过 80 MiB');
       }
@@ -867,6 +876,7 @@ export class ProjectBackupService {
     if (manifestBuffer.byteLength > MAX_MANIFEST_BYTES) throw tooLarge('项目备份清单超过 1 MiB');
     add('manifest.json',manifestBuffer);
     if(wikiPortable)add(WIKI_PORTABLE_PATH,wikiPortable.bytes);
+    if(studio)add(STUDIO_PATH,studio.bytes);
     if (knowledge) add(KNOWLEDGE_PATH, knowledge);
     if (history) add(HISTORY_PATH,history.data);
     if (etlHistory) add(ETL_HISTORY_PATH,etlHistory.bytes);
@@ -992,7 +1002,8 @@ export class ProjectBackupService {
     }
     const nameConflict = this.repo.findByName(this.workspaceId, requestedName) !== null;
     const suggestedName = nameConflict ? this.uniqueName(requestedName) : requestedName;
-    const warnings: string[] = [];
+    const sd=parsed.manifest.studio;
+    const warnings: string[] = [sd?'包含 Studio 对象 '+sd.objects+' 个、'+sd.revisions+' 个版本、'+sd.references+' 条引用；运行和定稿保留快照，草稿、外部服务与凭据不导入。':'旧版或精简备份：未包含 Studio 对象、画布、分析及定稿报告。'];
     if (parsed.manifest.excludedSensitiveFiles > 0) {
       warnings.push(`备份创建时排除了 ${parsed.manifest.excludedSensitiveFiles} 个疑似凭据文件`);
     }
@@ -1257,6 +1268,7 @@ export class ProjectBackupService {
           if (restored.assets !== parsed.manifest.assets.assets.length) {
             throw invalid('恢复的资产数量与备份不一致');
           }
+          if(parsed.studio)restoreStudio(this.db,result.project.id,parsed.studio,restored.maps);
           if (parsed.knowledge) {
             // 先恢复历史封存时间和归档状态，再校验知识/关系；不能把归档证据当成当前结果。
             const update = this.db.prepare(

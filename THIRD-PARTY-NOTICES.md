@@ -1,5 +1,10 @@
 # 第三方声明 / Third-party notices
 
+**R3 范围 / Scope:** 本候选只提供自有源码与 npm 锁定依赖引用，不提供浏览器编译文件或第三方依赖副本。以下保留先前公开版本的原始来源审查记录和声明，不用来证明新构建的再分发权利。React Router 相关 ISC 元数据与随附 MIT 样式正文不能被解释为双许可。请勿将本候选的本地构建作为预先审查过的发行包转发。
+
+This candidate distributes project source and npm lockfile references only, not compiled browser assets or third-party dependency copies. The historical source attributions below are preserved for context. Conflicting license metadata is not dual licensing or clearance to redistribute a new binary build.
+
+
 本文件适用于这份源码候选按锁文件构建的数据工作台网页。随源码还提供相应上游[声明原文](THIRD-PARTY-NOTICES.txt)。这些声明不授予 DataPilot 源码许可，不表示私有候选已获公开或分发授权。
 
 This is the attribution record for the browser output built from this source candidate and its lockfile. The companion [original notices](THIRD-PARTY-NOTICES.txt) preserve the source terms. Neither file grants a license to DataPilot or authorizes publication.

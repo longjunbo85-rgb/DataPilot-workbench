@@ -93,6 +93,7 @@ export interface KnowledgeDescriptor {
 }
 
 export interface BackupManifest extends ProjectBackupManifest {
+  studio?:import('../../r3-store/portable.js').ManifestStudio;
   scope?: 'configuration'|'wiki-portable';
   wikiPortable?: WikiPortableDescriptor;
   history?: HistoryDescriptor;

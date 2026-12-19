@@ -53,6 +53,7 @@ export function DesignPage(): ReactNode {
         </div>
       </header>
 
+      <details className="card"><summary style={{padding:'1rem',cursor:'pointer'}}>开发者参考：颜色、字体、间距与阴影</summary>
       <section className="card" aria-labelledby="colors-title">
         <div className="card-header">
           <div className="card-title-group">
@@ -159,6 +160,7 @@ export function DesignPage(): ReactNode {
         </section>
       </div>
 
+      </details>
       <section className="card" aria-labelledby="controls-title">
         <div className="card-header">
           <div className="card-title-group">

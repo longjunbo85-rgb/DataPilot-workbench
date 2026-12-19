@@ -6,4 +6,4 @@
 - 不包括原工作区、课程真实数据、第三方依赖字节/运行时、旧发行物、独立验收者材料与本地路径；支持本机启动，不是网络共享设计。包私有标志继续防止 npm 误发。
 - 当前公开的是 RC 源码预览，不是正式 1.0 或安装包。正式版的独立用户试用、独立审核与性能验收另计；不承诺所有设备的兼容性或正式 SLA。第二台 Windows 未验。
 - Includes local workflows and their reproducible synthetic inputs. No runtime, historical deliveries, real datasets, blind-test material, or model keys. Loopback only. The public RC source snapshot is not a formal release, a public installer, an independent user trial, or a production benchmark. A successful build does not prove support on all operating systems.
-- 已追溯实际浏览器产物中的第三方代码：[出处与原始声明](../THIRD-PARTY-NOTICES.md)。
+- 以前公开候选的上游声明见[出处与原始声明](../THIRD-PARTY-NOTICES.md)。本轮只公开源码，不附编译浏览器文件。

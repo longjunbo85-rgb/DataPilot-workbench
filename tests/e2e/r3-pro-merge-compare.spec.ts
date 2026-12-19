@@ -1,0 +1,25 @@
+import {writeFileSync} from 'node:fs';
+import {test,expect} from '@playwright/test';
+import {randomUUID} from 'node:crypto';
+import {screenshotPath} from './capture.js';
+test('R08 专业字段映射与来源守恒、异常键、诊断恢复和可调布局',async({page,request})=>{
+ test.setTimeout(90000);await page.addInitScript(()=>localStorage.setItem('datapilot.workspaceMode','professional'));
+ const created=await request.post('/api/v1/projects',{headers:{'idempotency-key':randomUUID()},data:{name:'R08 多表 '+randomUUID().slice(0,5),templateId:'blank'}});expect(created.ok()).toBeTruthy();const pid=(await created.json()).data.id,root='/projects/'+pid,api='/api/v1'+root;
+ expect((await request.post(api+'/data-sources',{data:{name:'当前合成原件'}})).status()).toBe(201);
+ const upload=async(n:string,c:string)=>{await page.goto(root+'/assets/import');await page.getByTestId('ingest-source-select').selectOption({label:'当前合成原件'});await page.getByTestId('ingest-file-input').setInputFiles({name:n+'.csv',mimeType:'text/csv',buffer:Buffer.from(c)});
+ await expect(page.getByTestId('upload-list')).toContainText('已上传');await page.getByLabel('声明分片总数（可选）').fill('1');await page.getByTestId('commit-ingest').click();await page.getByRole('link',{name:/查看资产/}).click();await expect(page.getByTestId('asset-title')).toBeVisible();return new URL(page.url()).pathname.split('/').at(-1)!;};
+ const a=await upload('jan','单号,金额（元）\nJ1,10\nJ2,20\n'),b=await upload('feb','金额（元）,单号\n20,F1\n30,F2\n');
+ await page.goto(root+'/assets/merge');for(const id of [a,b])await page.getByTestId('p04-asset-'+id).check();await page.getByTestId('p04-suggest').click();await page.getByTestId('p04-reviewed').check();await page.getByTestId('p04-preview').click();await page.getByTestId('p04-write-open').click();await page.getByTestId('p04-write-confirm').click();
+ await expect(page.getByTestId('p04-receipt')).toContainText(/4 行，80\.00 元/);const newUrl=await page.getByTestId('p04-receipt').getByRole('link',{name:'打开新表'}).getAttribute('href');expect(newUrl).toBeTruthy();
+ const pageOut=(await (await request.get('/api/v1'+newUrl+'/preview')).json()).data;expect(pageOut.items).toHaveLength(4);
+ const values=pageOut.items.map((r:{values:Record<string,string>})=>Object.values(r.values)).map((vs:string[])=>vs.find(v=>/^(?:10|20|30)(?:\.0+)?$/.test(v))).map(Number);
+ expect(values.sort((x:number,y:number)=>x-y)).toEqual([10,20,20,30]);const twenties=values.filter((x:number)=>x===20).length;
+ await page.screenshot({path:screenshotPath('r08-merge-80.png'),animations:'disabled'});
+ const c=await upload('mar','单号,金额（元）\nJ1,10\nJ1,25\n,35\n');await page.goto(root+'/assets/compare');for(const [side,id] of [['left',a],['right',c]]){await page.getByTestId('p03-'+side+'-asset').selectOption(id);await page.getByTestId('p03-'+side+'-key').selectOption({label:'单号'});}
+ await page.getByTestId('p03-preflight').click();await expect(page.getByTestId('p03-preview')).toBeVisible();const response=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/run'));await page.getByTestId('p03-run').click();const out=await response;expect(out.ok(),await out.text()).toBeTruthy();const compared=(await out.json()).data;
+ expect(compared.summary.physical).toEqual({left:2,right:3});expect(compared.summary.counts.conflict).toEqual({left:1,right:2});expect(compared.summary.counts.missing_key).toEqual({left:0,right:1});expect(compared.summary.counts.only_left).toEqual({left:1,right:0});expect(compared.summary.joinedPairs).toEqual({equal:0,different:0});writeFileSync(screenshotPath('r08-merge-compare.json'),JSON.stringify({merge:{included:4,total:'80.00',twentiesRetained:twenties},compare:compared.summary},null,2));await expect(page.getByTestId('p03-result')).toContainText('两表核对结果');await expect(page.getByTestId('p03-result')).toContainText(/冲突|重复/);await expect(page.getByTestId('p03-result')).toContainText(/空键|空编号/);
+ await page.screenshot({path:screenshotPath('r08-compare-conflict.png'),animations:'disabled'});
+ await page.goto(root+'/sql');await page.getByText('调整工作区布局',{exact:true}).click();const select=page.getByLabel('布局侧重');await select.selectOption('results');await page.getByTestId('sql-run').click();await expect(page.getByTestId('sql-results')).toBeVisible();
+ await page.goto('/design');const tokens=page.getByText('开发者参考：颜色、字体、间距与阴影',{exact:true});await expect(page.getByRole('heading',{name:'颜色',exact:true})).toHaveCount(0);await tokens.click();await expect(page.getByRole('heading',{name:'颜色',exact:true})).toBeVisible();
+ await page.route('**/api/v1/health',r=>r.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:{code:'UNAVAILABLE',message:'R08合成服务暂不可用'}})}));await page.goto('/system');await expect(page.getByText('诊断请求失败',{exact:true})).toBeVisible();await page.unroute('**/api/v1/health');await page.getByRole('button',{name:'重新检查'}).click();await expect(page.getByText('SQLite 元数据',{exact:true})).toBeVisible();
+});

@@ -96,3 +96,9 @@
   .sp-results .sp-table td,.sp-results .sp-table th { font-size:12px; min-width:90px; }
   .sp-root .alert { flex-wrap:wrap; }
 }
+
+/* User-chosen layout; keeps the existing single-column mobile workbench. */
+.sp-layout-choice {color:var(--text-secondary);font-size:.85rem;margin:8px 0 12px;}
+.sp-layout-choice summary {cursor:pointer;width:fit-content;} .sp-layout-choice label {display:inline-flex;align-items:center;gap:.5rem;margin-top:.5rem;}
+.sp-layout-choice p {margin-top:.35rem;} .sp-result-results .sp-table {max-height: min(68vh, 720px);}
+@media(min-width: 900px){.sp-layout.sp-layout-fields{grid-template-columns:minmax(214px,35%) minmax(0,1fr)}.sp-layout.sp-layout-results{grid-template-columns:minmax(180px,19%) minmax(0,1fr)}}

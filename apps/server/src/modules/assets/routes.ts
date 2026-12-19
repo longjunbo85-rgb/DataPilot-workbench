@@ -100,6 +100,15 @@ export function registerAssetRoutes(app: FastifyInstance, service: AssetService)
     }
   );
 
+  app.get(
+    '/api/v1/projects/:projectId/assets/:assetId/version-metadata',
+    {schema:{params:assetIdParamSchema, querystring:{type:'object',required:['versionId'],additionalProperties:false,properties:{versionId:{type:'string',format:'uuid'}}}}},
+    async request => {
+      const {projectId,assetId}=request.params as {projectId:string;assetId:string};
+      return success(service.readVersionMetadata(projectId,assetId,(request.query as {versionId:string}).versionId),request.id);
+    }
+  );
+
   app.patch(
     '/api/v1/projects/:projectId/assets/:assetId',
     { schema: { params: assetIdParamSchema, body: updateAssetRequestSchema } },

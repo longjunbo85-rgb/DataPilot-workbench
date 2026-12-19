@@ -193,10 +193,10 @@ export function ProjectPage(): ReactNode {
         </Alert>
       ) : null}
 
-      <ProjectNextStep project={project} events={events}/>
+      {!isArchived && <nav className="launch-grid">{([["assets","database","数据资产","导入表格与查看版本"],["sql","code","SQL 试算","编辑只读查询"],["etl","layers","ETL 加工","创建和复用加工任务"],["workflows","workflow","工作流","查看执行步骤和回执"]] as const).map(([url,icon,title,desc])=><Link key={url} to={"/projects/"+project.id+"/"+url}><Icon name={icon}/>{title}<small>{desc}</small></Link>)}</nav>}<ProjectNextStep project={project} events={events}/>
       <div className="project-detail-grid">
         <div className="project-detail-main">
-          <section className="card" aria-labelledby="project-info-title">
+          <details className="card"><summary className="card-header">项目详情 · 版本与存储位置</summary><section aria-labelledby="project-info-title">
             <div className="card-header">
               <div className="card-title-group">
                 <h2 id="project-info-title">项目信息</h2>
@@ -251,19 +251,17 @@ export function ProjectPage(): ReactNode {
                 ) : null}
               </dl>
             </div>
-          </section>
-
-          <section className="card" id="project-tools" tabIndex={-1} aria-labelledby="project-config-title">
+          </section></details><section className="card" id="project-tools" tabIndex={-1} aria-labelledby="project-config-title">
             <div className="card-header">
               <div className="card-title-group">
-                <h2 id="project-config-title">项目配置</h2>
-                <Badge tone="neutral">配置元数据</Badge>
+                <h2 id="project-config-title">全部工具</h2>
+                
               </div>
             </div>
             <div className="card-body">
               <p className="body-text">
                 {isArchived ? '此处保留原工具入口，归档期间只可查看允许的历史记录。' :
-                  '按需要选择工具。第一次使用，可以先用合成数据做合同与回款实训。'}
+                  '先在数据资产中导入表格，再选择需要的分析或加工工具。'}
               </p>
               <div className="config-layer-block">
                 <span className="config-label">数仓分层</span>
@@ -271,7 +269,7 @@ export function ProjectPage(): ReactNode {
               </div>
               {features.length > 0 ? (
                 <div className="feature-list">
-                  {features.map((feature) => feature.route ? (
+                  {features.filter(f=>f.route).map((feature) => feature.route ? (
                     <Link className="feature-row feature-link" key={feature.key}
                       to={`/projects/${project.id}/${feature.route}`}>
                       <span>{feature.label}</span>
@@ -344,27 +342,10 @@ export function ProjectPage(): ReactNode {
           {mode === 'professional' ? (
             <section className="card" aria-labelledby="project-next-title">
               <div className="card-header">
-                <h2 id="project-next-title">工程工具</h2>
+                <h2 id="project-next-title">常用分析</h2>
               </div>
               <div className="card-body">
-                <ul className="roadmap-list">
-                  <li>
-                    <span>数据资产接入与分片</span>
-                    <Badge tone="neutral">可用</Badge>
-                  </li>
-                  <li>
-                    <span>质量规则与治理</span>
-                    <Badge tone="neutral">可用</Badge>
-                  </li>
-                  <li>
-                    <span>SQL 合同试算</span>
-                    <Badge tone="neutral">可用</Badge>
-                  </li>
-                  <li>
-                    <span>指标与独立验收</span>
-                    <Badge tone="neutral">可用</Badge>
-                  </li>
-                </ul>
+                <div className="tools-list"><Link to={`/projects/${project.id}/assets/statistics`}>分组汇总与报告</Link><Link to={`/projects/${project.id}/assets/merge`}>合并多张表格</Link><Link to={`/projects/${project.id}/assets/compare`}>两表差异比较</Link></div>
                 <p className="config-note"><a href="/ledger.html" target="_blank" rel="noopener">
                   开始核对合同与回款</a>（独立合成案例，新标签页）</p>
               </div>
@@ -414,3 +395,6 @@ export function ProjectPage(): ReactNode {
     </div>
   );
 }
+
+
+

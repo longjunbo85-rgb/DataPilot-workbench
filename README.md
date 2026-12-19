@@ -1,11 +1,15 @@
-# 数智清源 DataPilot
+# 数智清源 DataPilot Studio
 
-[English](README.en.md) · [快速开始](docs/quickstart.md) · [三个例子](docs/examples.md) · [反馈与贡献](CONTRIBUTING.md) · [报告普通问题](https://github.com/longjunbo85-rgb/DataPilot-workbench/issues)
+[English](README.en.md) · [快速开始](docs/quickstart.md) · [合成样例](docs/examples.md) · [贡献](CONTRIBUTING.md) · [安全报告](SECURITY.md)
 
-[下载当前主分支源码（包含此页的命令样例，内容会随更新变化）](https://github.com/longjunbo85-rgb/DataPilot-workbench/archive/refs/heads/main.zip)
+**V5 第三轮（R3）源码预览候选。** 这是本地数据工作台，不是正式 1.0 或可分发的安装包。内部兼容标识为 1.0.0-rc.1，SQLite schema v23。
 
-**V4 / 1.0.0-rc.1 完整本机工作台：源码已公开预览，未发布正式版或运行安装包。** [初始公开源码快照（760c529）](https://github.com/longjunbo85-rgb/DataPilot-workbench/tree/760c529495d926ecb55a176a6f48ec20b46378b2) · [下载初始快照 ZIP](https://codeload.github.com/longjunbo85-rgb/DataPilot-workbench/zip/760c529495d926ecb55a176a6f48ec20b46378b2)（本页新增的命令样例请在当前版本源码中运行）。数智清源把一次数据核对说清楚：哪一行有问题、结论如何计算、还能不能回到当时的依据。用合成表先试单表检查、双表核对、月报合并、无代码统计或合同回款复算。进入专业模式可打开查询草稿、知识/指标/依据，以及随产品提供的 A07/A08 合成工程案例。
+- 学习模式：先预览再导入 CSV 或 Excel。从筛选、分组和独立统计回查原表与来源版本；把结果写进知识笔记、流程图和报告。
+- 专业模式：保留同一项目和版本上下文，使用数据接入、清洗、SQL、指标核验、签认与合成 A07/A08 练习。专业签认不会因为学习笔记已保存而自动完成。
+- 已定稿报告固定在当时的来源版本。课堂样例 A1 含 48 条测评、12 名虚构学生、总体均分 79.94；追加 A2 后共 49 条、均分 80.35，旧定稿不变。
 
-本候选只提供源码、版本锁、合成样例与文档。不附 Node.js、npm 缓存、安装器、既有工作区或实际业务数据。只建议在自己的电脑用回环地址运行；不是公网服务，也未完成正式 1.0 的外部验收。模型和外部连接默认不参与上述示例，不需要密钥。更多见 [版本边界](docs/scope.md) · [安全报告](SECURITY.md) · [改动记录](CHANGELOG.md)。
+仓库仅含自有源码、依赖锁定清单、合成数据和必要测试，不包含 Windows 运行包、编译产物、真实业务数据或历史密钥。请在新目录中用本机环回地址运行，不连接真实业务库，也不拿真实学生数据做体验。
 
-本仓库自有项目源码按 [MIT License](LICENSE) 授权，版权署名为 longjunbo85-rgb。第三方材料及依赖依各自许可，参见 [第三方声明](THIRD-PARTY-NOTICES.md)。公开的是源码预览；不代表已发布编译产物、Windows 安装包或外部 CI。
+[源码入口及测试](docs/quickstart.md) · [样例 A/B/C](examples/r3-delivery/样例读我.md) · [早期公开版本](https://github.com/longjunbo85-rgb/DataPilot-workbench/tree/2c5d9d1a2af963bee4770772231c3660d0a25f09)
+
+项目自有源码按 [MIT](LICENSE) 授权，署名 longjunbo85-rgb；第三方软件保留各自条款，见[第三方声明](THIRD-PARTY-NOTICES.md)。

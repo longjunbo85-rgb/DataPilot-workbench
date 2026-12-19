@@ -1,0 +1,15 @@
+import {describe,it,expect} from 'vitest';
+import {ruleLabel,statusText,valueText,verified,type Snap,type Rule} from '../src/pages/summaryStatsModel';
+const rule:Rule={mode:'count_distinct',groupKey:'g',valueKey:'p',unit:'人',missing:'exclude'};
+const bucket={key:null,scoped:2,included:2,value:'1',status:'ok' as const,numerator:null,denominator:null};
+const s:Snap={id:null,projectId:'a',source:{assetId:'x',versionId:'v',assetName:'示例',fields:[{key:'g',name:'组别'},{key:'p',name:'人员'}]},stamp:'s',createdAt:null,verifiedAt:null,signed:false,published:false,status:'draft',current:true,rule,result:{global:bucket,groups:[{...bucket,key:'甲'}],inputRows:2,includedRows:2,excludedRows:0,audit:[1,2].map(n=>({n,group:'甲',included:true,reason:'included'})),ruleText:'rule'},evidence:[1,2].map(n=>({n,assetId:'原',versionId:'v0',kind:'monthly',file:'一月.csv',sheet:null,physicalRow:n+1}))};
+describe('统计草稿、来源与显示口径',()=>{
+ it('按字段名称说明组内与全局分别去重，不暴露列键代替口径',()=>{const t=ruleLabel(rule,s.source.fields);expect(t).toContain('「人员」原文精确去重');expect(t).toContain('组内和全局分别计数');expect(t).toContain('组别');expect(t).toContain('不限制日期')});
+ it('比率明确同单位分子与分母，不把输出 % 标给金额',()=>{const t=ruleLabel({...rule,mode:'ratio',denominatorKey:'g',unit:'元'},s.source.fields);expect(t).toContain('「人员」合计 ÷「组别」合计');expect(t).toContain('结果用 %');expect(t).toContain('元（分子与分母相同）')});
+ it('日期区间含首尾；缺失停止与排除不同',()=>{const t=ruleLabel({...rule,missing:'reject',period:{dateKey:'p',from:'2026-01-01',to:'2026-01-02'}},s.source.fields);expect(t).toContain('含首尾');expect(t).toContain('停止计算')});
+ it('真零、零分母、无数据、空范围分别展示',()=>{expect(valueText({...bucket,value:'0.00'},'%')).toBe('0.00 %');expect(valueText({...bucket,status:'zero_denominator',value:null},'%')).toContain('不适用');expect(valueText({...bucket,status:'empty_scope',value:null},'%')).toBe('所选范围为空');expect(valueText({...bucket,status:'no_valid_data',value:null},'%')).toBe('没有有效数据')});
+ it('草稿、独立复算和过期保留不同状态',()=>{expect(statusText(s)).toContain('未保存');expect(statusText({...s,id:'r'})).toContain('未复算');expect(statusText({...s,id:'r',current:false,status:'verified'})).toBe('历史版本 · 已独立复算')});
+ it('未复算或未保存的结果不能声称已复算',()=>{expect(()=>verified({...s,status:'verified'},{project:'a'})).toThrow();expect(()=>verified({...s,status:'verified',id:'r'},{project:'a'})).toThrow()});
+ it('源资产、版本、项目、存档与预览指纹必须吻合',()=>{expect(verified(s,{project:'a',asset:'x',version:'v',stamp:'s'})).toBe(s);for(const p of [{project:'b'},{project:'a',asset:'other'},{project:'a',version:'old'},{project:'a',stamp:'changed'},{project:'a',id:'unexpected'}])expect(()=>verified(s,p)).toThrow()});
+ it('拒绝缺少来源证明、记录重复、纳入数错判或缺失被标真零的响应',()=>{for(const wrong of [{...s,evidence:[s.evidence[0]!,s.evidence[0]!]},{...s,result:{...s.result,includedRows:0}},{...s,result:{...s.result,global:{...bucket,status:'zero_denominator' as const,value:'0'}}}])expect(()=>verified(wrong,{project:'a'})).toThrow()});
+});

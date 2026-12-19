@@ -2,7 +2,6 @@
   "name": "datapilot",
   "version": "1.0.0-rc.1",
   "private": true,
-  "license": "MIT",
   "description": "数智清源 DataPilot —— 本地优先的 AI 原生数据工程工作台",
   "type": "module",
   "workspaces": [
@@ -27,11 +26,18 @@
     "build:web": "npm run build:studio && npm run build -w @datapilot/web",
     "export:studio": "node scripts/make-studio.mjs",
     "start": "npm run start -w @datapilot/server",
+    "pretest": "npm run build:backend",
+    "test": "npm run test:built --",
+    "test:built": "vitest run",
+    "pretest:watch": "npm run build:backend",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && playwright test",
     "typecheck": "npm run typecheck -w @datapilot/contracts && npm run typecheck -w @datapilot/ingest && npm run typecheck -w @datapilot/quality && npm run typecheck -w @datapilot/server && npm run typecheck -w @datapilot/web",
     "pretypecheck": "npm run build:libs",
+    "verify:startup": "node scripts/verify-startup.mjs",
+    "verify": "npm run typecheck && npm run build && npm run test:built -- --maxWorkers=2 && npm run verify:startup && playwright test",
     "db:migrate": "npm run db:migrate -w @datapilot/server --",
-    "build:quality": "npm run build -w @datapilot/quality",
-    "test": "node --test examples/verify-contracts/verify.test.ts"
+    "build:quality": "npm run build -w @datapilot/quality"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
@@ -39,5 +45,6 @@
     "concurrently": "^10.1.0",
     "typescript": "5.9.3",
     "vitest": "^5.1.2"
-  }
+  },
+  "license": "MIT"
 }

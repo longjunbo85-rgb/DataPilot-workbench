@@ -134,7 +134,7 @@ function QuickSwitch({ id, close }: { id: string; close: () => void }): ReactNod
       </div>
       <div className="switcher-footer">
         <button type="button" className="switcher-action"
-          onClick={() => { close(); navigate('/'); }}>全部项目</button>
+          onClick={() => { close(); navigate('/professional'); }}>全部项目</button>
         <button type="button" className="switcher-action is-primary"
           onClick={() => { close(); openCreateDialog(); }} data-testid="switcher-create-project">
           <Icon name="plus" size={14} /> 新建项目

@@ -15,9 +15,10 @@ const global = (path: string, icon: IconName, hint: string, help: HelpTopic = 's
 const project = (path: string, icon: IconName, hint: string, help: HelpTopic = 'project'): Entry =>
   ({ scope: 'project', path, icon, hint, help });
 
-// App.tsx is still the only route renderer. Import/detail are reached inside Assets.
+// R3 shell owns initial /; the professional router also accepts its explicit home alias.
+export const professionalAliases: Record<string, FeatureId> = { '/': 'home' };
 export const navigation: Record<FeatureId, Entry> = {
-  home: global('/', 'home', '全部项目'),
+  home: global('/professional', 'home', '全部项目'),
   help: global('/help.html', 'book', '使用说明（新标签页）'),
   project: project('', 'projects', '项目概览和最近活动'),
   assets: project('/assets', 'database', '数据资产、来源、分片与版本', 'import'),
@@ -77,6 +78,7 @@ export function navigationHref(id: FeatureId, mode: 'light' | 'professional', pr
 
 export function activeFeature(pathname: string, search: string): FeatureId | null {
   const path = pathname.replace(/\/+$/, '') || '/';
+  if (Object.hasOwn(professionalAliases,path)) return professionalAliases[path]!;
   const match = /^\/projects\/[^/]+(\/.*)?$/.exec(path);
   const local = match ? match[1] ?? '' : path;
   if (match && local === '/metrics') {

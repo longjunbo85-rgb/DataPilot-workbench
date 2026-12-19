@@ -1,0 +1,250 @@
+{
+  "title": "preview.9 固定词法检索基准（全部合成）",
+  "projects": {
+    "A": "A03 签认字段、关系、单表 v1/v2、主从、三表与两版规则",
+    "B": "合同比率独立项目和另一份规则，两次执行",
+    "R": "由 A 完整 ZIP 恢复的新项目"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "project": "A",
+      "query": "subject_id",
+      "source": "field:col_subject_id",
+      "state": "current",
+      "expected": "签认字段：主体键"
+    },
+    {
+      "id": 2,
+      "project": "A",
+      "query": "COL_CONTRACT_ID",
+      "source": "field:col_contract_id",
+      "state": "current",
+      "expected": "签认字段：合同键，大小写"
+    },
+    {
+      "id": 3,
+      "project": "A",
+      "query": "回款日期",
+      "source": "field:col_paid_day",
+      "state": "current",
+      "expected": "中文同义词：流水到账日"
+    },
+    {
+      "id": 4,
+      "project": "A",
+      "query": "合同生效日",
+      "source": "field:col_start_day",
+      "state": "current",
+      "expected": "中文同义词：生效日期"
+    },
+    {
+      "id": 5,
+      "project": "A",
+      "query": "企业编号",
+      "source": "field:col_subject_id",
+      "state": "current",
+      "expected": "中文同义词：主体键"
+    },
+    {
+      "id": 6,
+      "project": "A",
+      "query": "请问流水号是什么？",
+      "source": "field:col_receipt_id",
+      "state": "current",
+      "expected": "签认字段：回款流水编号"
+    },
+    {
+      "id": 7,
+      "project": "A",
+      "query": "subject_id 关联",
+      "source": "relationship:col_subject_id",
+      "state": "current",
+      "expected": "主体与合同的一对多签认"
+    },
+    {
+      "id": 8,
+      "project": "A",
+      "query": "合同编号 一对多",
+      "source": "relationship:col_contract_id",
+      "state": "current",
+      "expected": "合同与流水的一对多签认"
+    },
+    {
+      "id": 9,
+      "project": "A",
+      "query": "主体覆盖笔数",
+      "source": "metric:group:2",
+      "state": "current",
+      "expected": "同名修订，当前分组定义 v2"
+    },
+    {
+      "id": 10,
+      "project": "A",
+      "query": "单表 复算回执",
+      "source": "receipt:group:2",
+      "state": "current",
+      "expected": "单表分组 v2 复算"
+    },
+    {
+      "id": 11,
+      "project": "A",
+      "query": "合同金额",
+      "source": "metric:pair:-",
+      "state": "current",
+      "expected": "同义词：主从合同额定义，无修订号"
+    },
+    {
+      "id": 12,
+      "project": "A",
+      "query": "双表 合同额 回执",
+      "source": "receipt:pair:-",
+      "state": "current",
+      "expected": "双表主从复算"
+    },
+    {
+      "id": 13,
+      "project": "A",
+      "query": "收款率",
+      "source": "metric:triple:1",
+      "state": "current",
+      "expected": "同义词：六月回款率"
+    },
+    {
+      "id": 14,
+      "project": "A",
+      "query": "三表 2026-06-30 回执",
+      "source": "receipt:triple:1",
+      "state": "current",
+      "expected": "三表六月截止日核验"
+    },
+    {
+      "id": 15,
+      "project": "B",
+      "query": "双表 回款比例",
+      "source": "metric:ratio:-",
+      "state": "current",
+      "expected": "同义词：双表合同回款率定义"
+    },
+    {
+      "id": 16,
+      "project": "B",
+      "query": "收款率 双表 回执",
+      "source": "receipt:ratio:latest",
+      "state": "current",
+      "expected": "最近一份比率回执"
+    },
+    {
+      "id": 17,
+      "project": "A",
+      "query": "到账凭证 倒签",
+      "source": "document:2:2-3",
+      "state": "current",
+      "expected": "当前规则第 2–3 行"
+    },
+    {
+      "id": 18,
+      "project": "A",
+      "query": "冲销 确认函",
+      "source": "document:2:5-6",
+      "state": "current",
+      "expected": "当前规则第 5–6 行"
+    },
+    {
+      "id": 19,
+      "project": "A",
+      "query": "预付款 排除",
+      "source": "document:2:8-8",
+      "state": "current",
+      "expected": "当前规则第 8 行"
+    },
+    {
+      "id": 20,
+      "project": "A",
+      "query": "月末归档",
+      "source": "document:2:9-9",
+      "state": "current",
+      "expected": "当前规则第 9 行"
+    },
+    {
+      "id": 21,
+      "project": "A",
+      "query": "旧口径编号",
+      "source": "document:1:2-2",
+      "state": "history",
+      "expected": "同名文档旧版第 2 行，禁止新版替代"
+    },
+    {
+      "id": 22,
+      "project": "A",
+      "query": "主体覆盖笔数 v1",
+      "source": "metric:group:1",
+      "state": "history",
+      "expected": "旧版分组定义 v1"
+    },
+    {
+      "id": 23,
+      "project": "B",
+      "query": "回款率 历史 回执",
+      "source": "receipt:ratio:previous",
+      "state": "history",
+      "expected": "重复核验第一份旧回执"
+    },
+    {
+      "id": 24,
+      "project": "R",
+      "query": "双表 合同额",
+      "source": "history:pair:-",
+      "state": "history",
+      "expected": "ZIP 迁入主从定义"
+    },
+    {
+      "id": 25,
+      "project": "R",
+      "query": "三表 历史 回执",
+      "source": "history:triple:1",
+      "state": "history",
+      "expected": "ZIP 迁入三表原核验摘要"
+    },
+    {
+      "id": 26,
+      "project": "R",
+      "query": "单表 主体覆盖笔数 v1",
+      "source": "history:group:1",
+      "state": "history",
+      "expected": "ZIP 迁入分组旧定义"
+    },
+    {
+      "id": 27,
+      "project": "A",
+      "query": "星芒隔离条款",
+      "source": null,
+      "state": null,
+      "expected": "只在 B 项目出现，不可跨项目引用"
+    },
+    {
+      "id": 28,
+      "project": "A",
+      "query": "合同坏账核销率",
+      "source": null,
+      "state": null,
+      "expected": "无该指标，不可凭空补数"
+    },
+    {
+      "id": 29,
+      "project": "A",
+      "query": "确认函 预付款",
+      "source": null,
+      "state": null,
+      "expected": "跨章节拼接不能成为文档证据"
+    },
+    {
+      "id": 30,
+      "project": "B",
+      "query": "subject_id 超额付息规则",
+      "source": null,
+      "state": null,
+      "expected": "未命中的联合关键词，不可降级为单词"
+    }
+  ]
+}

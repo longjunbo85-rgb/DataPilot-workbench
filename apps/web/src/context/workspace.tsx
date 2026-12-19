@@ -88,7 +88,8 @@ function readLastProjectId(): string | null {
 
 function readMode(): WorkspaceMode {
   try {
-    return window.localStorage.getItem(MODE_KEY) === 'professional' ? 'professional' : 'light';
+    const old=window.localStorage.getItem(MODE_KEY);
+    return old==='light' ? 'light' : 'professional';
   } catch {
     return 'light';
   }

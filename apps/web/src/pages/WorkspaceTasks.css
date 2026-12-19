@@ -75,3 +75,12 @@
   .next-step-actions {gap:7px}
   .next-step-actions .btn {padding-inline:10px}
 }
+/* R10: keep both primary actions above the bottom console in a short laptop viewport.
+   Keep the file input and its status in document and tab order. */
+@media (max-height:440px) and (min-width:481px) {
+ .project-hub .home-welcome {padding:10px 16px}
+ .project-hub .home-welcome h1 {margin:4px 0;font-size:22px}
+ .project-hub .home-welcome-main>p {margin:3px 0;line-height:1.45}
+ .project-hub .p02-file-start {margin-top:5px;gap:2px}
+ .project-hub .home-actions {margin-top:6px}
+}

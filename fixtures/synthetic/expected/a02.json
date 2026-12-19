@@ -1,0 +1,24 @@
+{
+  "shardings": [
+    1,
+    2,
+    8
+  ],
+  "normalizedRowCount": 8,
+  "uniqueRowsAfterDedup": 7,
+  "missingSample": {
+    "declaredParts": 3,
+    "presentParts": [
+      1,
+      2
+    ],
+    "missingParts": [
+      3
+    ]
+  },
+  "fieldSplitFiles": [
+    "wide_left.csv",
+    "wide_right.csv"
+  ],
+  "note": "同一输入按 1/2/8 分片与乱序上传后，规范集合与内容哈希必须一致"
+}

@@ -136,6 +136,7 @@ function PilotEditor({ asset, refresh }: { asset: AssetDetail; refresh: () => vo
   const [error, setError] = useState<ApiClientError | null>(null);
   const [result, setResult] = useState<PilotResult | null>(null);
   const [keyFilter, setKeyFilter] = useState('');
+  const [density,setDensity]=useState<'standard'|'fields'|'results'>('standard');
   const [templateKey, setTemplateKey] = useState(asset.fields[0]?.stableKey ?? '');
   const request = useRef<AbortController | null>(null);
   const editor = useRef<HTMLTextAreaElement>(null);
@@ -237,7 +238,8 @@ function PilotEditor({ asset, refresh }: { asset: AssetDetail; refresh: () => vo
   }
   return (
     <>
-      <div className="sp-layout">
+      <details className="sp-layout-choice"><summary>调整工作区布局</summary><label>布局侧重 <select value={density} onChange={e=>setDensity(e.target.value as typeof density)}><option value="standard">均衡</option><option value="fields">优先查看字段</option><option value="results">优先查看结果</option></select></label><p>仅调整显示，不执行查询，也不修改草稿。</p></details>
+      <div className={'sp-layout sp-layout-'+density}>
         <section className="panel sp-fields" aria-label="输入字段">
           <div className="sp-bar">
             <h2 className="panel-title">字段</h2>
@@ -339,7 +341,7 @@ function PilotEditor({ asset, refresh }: { asset: AssetDetail; refresh: () => vo
           </details>
         </section>
       </div>
-      {result ? <Results result={result} asset={asset} /> : null}
+      {result ? <div className={'sp-result-'+density}><Results result={result} asset={asset} /></div> : null}
     </>
   );
 }

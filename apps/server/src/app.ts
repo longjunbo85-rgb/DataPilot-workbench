@@ -1,3 +1,7 @@
+import { registerLearningCatalog } from './r3-knowledge/catalog.js';
+import { registerR3DataRoutes } from './r3-data/routes.js';
+import { registerR3Store } from './r3-store/routes.js';
+import {studioRoutes} from './studio.js'
 import { registerA07Routes } from './modules/a07-training/routes.js';
 import { A07Training } from './modules/a07-training/service.js';
 import { registerLocalTrainingRoutes } from './modules/local-training/routes.js';
@@ -162,10 +166,36 @@ export async function buildApp(
 
   registerAssistant(app);
   registerLedgerAssets(app,assetService);
+  app.post('/api/v1/studio/read/:type', { bodyLimit: 3 * 1024 * 1024 }, async (req, reply) => {
+    const file=req.body;
+    const type=(req.params as {type:string}).type;
+    if (!Buffer.isBuffer(file)||file.length>3*1024*1024||!['csv','xlsx'].includes(type)) return reply.code(400).send({error:'请选择 3 MiB 以内的 CSV 或 XLSX'});
+    const {parseCsv,xlsxSheets,readXlsxSheet}=await import('@datapilot/ingest');
+    try {
+      let lines:string[][], truncated:boolean;
+      if(type==='xlsx'){
+        const sheets=xlsxSheets(file).filter(s=>!s.hidden);
+        if(sheets.length!==1)return reply.code(400).send({error:'请另存为仅有一个可见工作表的 XLSX'});
+        const result=readXlsxSheet(file,sheets[0]!.name,undefined,5000);
+        lines=result.rows.map(r=>r.cells);truncated=result.truncated;
+      }else{
+        const result=parseCsv(new TextDecoder('utf-8',{fatal:true}).decode(file),{maxRecords:5001});
+        if(result.structuralError)throw Error();
+        lines=result.records.map(r=>r.cells);truncated=result.truncated;
+      }
+      const heads=lines.shift()?.map(s=>s.trim())??[];
+      if(truncated||!lines.length||lines.length>5000||!heads.length||heads.length>60||heads.some(s=>!s)||new Set(heads).size!==heads.length||lines.some(row=>row.length>heads.length))
+        return reply.code(400).send({error:'需要唯一且非空的表头、1–5000 行数据、最多 60 列。请检查列数。'});
+      return {heads,rows:lines.map(row=>heads.map((_,i)=>row[i]??''))};
+    } catch {return reply.code(400).send({error:'无法读取，请检查 UTF-8 CSV 或 XLSX 文件格式。'})}
+  });
   registerHealthRoutes(app, ctx);
   registerSystemRoutes(app, ctx);
   registerProjectRoutes(app, projectService, backupService);
-  registerAssetRoutes(app, assetService);
+  registerAssetRoutes(app, assetService);studioRoutes(app,ctx.db.db,projects,assetService);
+  registerR3Store(app,ctx.db.db,projects,assetService);
+  registerLearningCatalog(app,ctx.db.db);
+  registerR3DataRoutes(app,ctx.db.db,projects,assetService,assetRepo,assetStorage);
   registerConnectorLab(app,new ConnectorLab({db:ctx.db.db,projects,projectService,assets:assetService,repo:assetRepo,
     storage:assetStorage,audit,bundleRoot:ctx.paths.repoRoot}));
   registerQualityRoutes(app, qualityService, qualityExportService);
@@ -219,3 +249,4 @@ export async function buildApp(
 
   return app;
 }
+

@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-11T00:00:00.000Z",
+  "generator": "scripts/generate-fixtures.mjs",
+  "generatorVersion": 1,
+  "encoding": {
+    "csv": "utf-8",
+    "gbkSample": "gb18030",
+    "xlsx": "utf-8"
+  },
+  "timezone": "Asia/Shanghai",
+  "files": [
+    {
+      "path": "a01/a01.csv",
+      "sizeBytes": 343,
+      "sha256": "ff053b4de4021fe8f28e29e686a5017750d068fd25e3adba1c8127c5ef3eb3b0"
+    },
+    {
+      "path": "a01/a01_with_bad_row.csv",
+      "sizeBytes": 367,
+      "sha256": "8422df1c6961867a36c535db0356c11f543457824713aa65a6fc72e271d40f7b"
+    },
+    {
+      "path": "a02/single/sales.csv",
+      "sizeBytes": 343,
+      "sha256": "ff053b4de4021fe8f28e29e686a5017750d068fd25e3adba1c8127c5ef3eb3b0"
+    },
+    {
+      "path": "a02/two/sales_part1.csv",
+      "sizeBytes": 200,
+      "sha256": "ddb3bf576334211c0942b457e953c29c3707e1afc6e495e5d2353ecb51922a77"
+    },
+    {
+      "path": "a02/two/sales_part2.csv",
+      "sizeBytes": 178,
+      "sha256": "d00427b414cd503e5f1a06b214aa1df64162bd541be9311ded20e4592061cbba"
+    },
+    {
+      "path": "a02/eight/sales_part1.csv",
+      "sizeBytes": 76,
+      "sha256": "f4f5a93eecf2e3b811b06b152edafb4b5b101af129b201dbbd650d9bb6e16ef9"
+    },
+    {
+      "path": "a02/eight/sales_part2.csv",
+      "sizeBytes": 76,
+      "sha256": "f4f5a93eecf2e3b811b06b152edafb4b5b101af129b201dbbd650d9bb6e16ef9"
+    },
+    {
+      "path": "a02/eight/sales_part3.csv",
+      "sizeBytes": 76,
+      "sha256": "819c8093f4dbd61e1ec583163f5e82ca44a4167665452079291ea33f66b74801"
+    },
+    {
+      "path": "a02/eight/sales_part4.csv",
+      "sizeBytes": 77,
+      "sha256": "3e6f328b318a5695866c024e39cc17e5ec27b4c02cd8f94684826084226787d5"
+    },
+    {
+      "path": "a02/eight/sales_part5.csv",
+      "sizeBytes": 76,
+      "sha256": "5c73f568cd2fe7925654fe58ac57942a6790e09833af902def4d365fe7eef0ef"
+    },
+    {
+      "path": "a02/eight/sales_part6.csv",
+      "sizeBytes": 78,
+      "sha256": "9f23870fb96fd89ec3e75bd13b1fa0179c9f012a9b48beb017faca0bea3dfb03"
+    },
+    {
+      "path": "a02/eight/sales_part7.csv",
+      "sizeBytes": 63,
+      "sha256": "5a7e1f7c0599fa6731adacb77a52d2d73d5a84d26f66ed91ec4c0620726380e4"
+    },
+    {
+      "path": "a02/eight/sales_part8.csv",
+      "sizeBytes": 66,
+      "sha256": "a6c2bd44aa2ae178e02e2b65aab1ee3a275df1c0e5d52cdf43943e4524b5c71d"
+    },
+    {
+      "path": "a02/missing/orders_part1of3.csv",
+      "sizeBytes": 76,
+      "sha256": "f4f5a93eecf2e3b811b06b152edafb4b5b101af129b201dbbd650d9bb6e16ef9"
+    },
+    {
+      "path": "a02/missing/orders_part2of3.csv",
+      "sizeBytes": 76,
+      "sha256": "819c8093f4dbd61e1ec583163f5e82ca44a4167665452079291ea33f66b74801"
+    },
+    {
+      "path": "a02/field_split/wide_left.csv",
+      "sizeBytes": 54,
+      "sha256": "77e7192232f6ffae50c201b72ab4f6aa767e61ddb4e70d46f01c88cff814e26f"
+    },
+    {
+      "path": "a02/field_split/wide_right.csv",
+      "sizeBytes": 41,
+      "sha256": "d50807bcdd9229d66effce400566b30cfa5e7c2b213190068e7d5550814d64c5"
+    },
+    {
+      "path": "a02/reordered/sales_part1.csv",
+      "sizeBytes": 76,
+      "sha256": "b7087e11a43a32b74b500869cb1bca45ddbf69cb709c39f22611d11872a9c98d"
+    },
+    {
+      "path": "types/edge_cases.csv",
+      "sizeBytes": 320,
+      "sha256": "79dafe979b833d99c7c1c8f0e6af1a309553211b91b7a10da2fd523ef4a71495"
+    },
+    {
+      "path": "encoding/gbk_codes.csv",
+      "sizeBytes": 19,
+      "sha256": "33ad3f31a226a573ae77e43485b43dccceb9c33717db43fee32fee86b695ace3"
+    },
+    {
+      "path": "excel/multi_sheet.xlsx",
+      "sizeBytes": 2467,
+      "sha256": "4eded5f515b68391327a0fab40ea65979ca50a32cf11620ceb0491cf3a6aa81e"
+    },
+    {
+      "path": "expected/a01.json",
+      "sizeBytes": 541,
+      "sha256": "367b217bac2963554ea69a5bd5a8e4fc76f40dd1f0340c3433cf1fdd921bff3e"
+    },
+    {
+      "path": "expected/a02.json",
+      "sizeBytes": 405,
+      "sha256": "50b7cedbf3fe70b503b96803de7305c12f7f1957ca335fb377574ec71f228c84"
+    },
+    {
+      "path": "expected/types.json",
+      "sizeBytes": 293,
+      "sha256": "3004bdaa692a94d1652afaec899cedd0bf2c8f9d87676be92f0175a07aef1b38"
+    }
+  ]
+}

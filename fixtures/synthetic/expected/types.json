@@ -1,0 +1,12 @@
+{
+  "leadingZero": "000123",
+  "bigInteger": "9007199254740993",
+  "beyondInt64": "9223372036854775808",
+  "highPrecisionAmount": "12345678901234567890.1234",
+  "scientific": "1.2e10",
+  "multilineText": "多行\n文本",
+  "emptyVsNull": {
+    "emptyField": "",
+    "nullField": "NULL"
+  }
+}

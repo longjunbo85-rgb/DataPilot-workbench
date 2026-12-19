@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { HealthProvider } from './context/health';
@@ -46,7 +46,7 @@ export default function App(): ReactNode {
             <AppShell>
               <Suspense fallback={<div className="page" role="status" aria-label="正在加载工具"><Skeleton lines={3} /></div>}>
               <Routes>
-                <Route path="/" element={<HomePage />} />
+                <Route path="/" element={<Navigate to="/professional" replace />} /><Route path="/professional" element={<HomePage />} />
                 <Route path="/connector-lab" element={<ConnectorLabPage />} />
                 <Route path="/training/a07" element={<A07TrainingPage />} />
                 <Route path="/engineering/a08" element={<A08Page projectId={null} readOnly={false}/>} />

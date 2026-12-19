@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { navigateTabs } from '../lib/tabNavigation';
-import { Link, useParams } from 'react-router-dom';
+import { studyUrl } from '../studio/r3-shell/routes';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   ASSET_TYPE_LABELS,
-  type AssetDetail,
+  type AssetDetail, type AssetVersionDetail, type AssetField,
   type AssetPreviewPage,
   type ParseRejectPage
 } from '@datapilot/contracts';
@@ -49,6 +50,16 @@ function completenessBadge(completeness: AssetDetail['completeness']): ReactNode
 
 export function AssetDetailPage(): ReactNode {
   const { projectId, assetId } = useParams<{ projectId: string; assetId: string }>();
+  const [query,setQuery]=useSearchParams();
+  const v=query.get('versionId') ?? query.get('r3version');
+  const rowText=query.get('r3row'), rowN=Number(rowText);
+  const mismatch=(query.has('versionId')&&query.has('r3version')&&query.get('versionId')!==query.get('r3version')) ||
+    v==='' || (rowText!==null && (!v||!/^([1-9]\d*)$/.test(rowText)||!Number.isSafeInteger(rowN)));
+  if(mismatch)return <div className="page"><Alert tone="danger" title="回源地址不完整">指定版本或记录号不一致。没有打开当前版本替代。</Alert><Link to={'/projects/'+projectId+'/assets'}>返回资产目录</Link></div>;
+  return <AssetContent key={[projectId,assetId,v,rowN].join(':')} versionId={v} rowN={rowN} onVersion={id=>{const q=new URLSearchParams(query);q.set('versionId',id);q.set('r3version',id);q.delete('r3row');setQuery(q);}}/>;
+}
+function AssetContent({versionId,rowN,onVersion}:{versionId:string|null;rowN:number;onVersion:(id:string)=>void}):ReactNode {
+  const {projectId,assetId}=useParams<{projectId:string;assetId:string}>();
   const { mode, currentProject } = useWorkspace();
   const [asset, setAsset] = useState<AssetDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -56,10 +67,10 @@ export function AssetDetailPage(): ReactNode {
   const [tab, setTab] = useState<TabKey>('preview');
   const [preview, setPreview] = useState<AssetPreviewPage | null>(null);
   const [previewError, setPreviewError] = useState<ApiClientError | null>(null);
-  const [offset, setOffset] = useState(0);
+  const [offset, setOffset] = useState(rowN?Math.floor((rowN-1)/PAGE_SIZE)*PAGE_SIZE:0);
   const [rejects, setRejects] = useState<ParseRejectPage | null>(null);
   const [rejectOffset, setRejectOffset] = useState(0);
-  const [versionId, setVersionId] = useState<string | null>(null);
+  const [pinned,setPinned]=useState<AssetVersionDetail|null>(null);
 
   const load = useCallback(async () => {
     if (!projectId || !assetId) {
@@ -69,20 +80,27 @@ export function AssetDetailPage(): ReactNode {
     setError(null);
     try {
       const result = await apiGet<AssetDetail>(`/projects/${projectId}/assets/${assetId}`);
+      if(result.data.id!==assetId||result.data.projectId!==projectId)throw Error('资产不属于此项目');
+      if(versionId){
+        if(!result.data.versions.some(v=>v.id===versionId&&v.assetId===assetId))throw Error('指定版本不属于本资产，未打开当前版本。');
+        const meta = (await apiGet<AssetVersionDetail>('/projects/'+projectId+'/assets/'+assetId+'/version-metadata?versionId='+encodeURIComponent(versionId))).data;
+        if(!meta||meta.version.id!==versionId||meta.version.assetId!==assetId)throw Error('未能核对指定版本。');
+        setPinned(meta);
+      }
       setAsset(result.data);
     } catch (loadError) {
       setError(toApiClientError(loadError));
     } finally {
       setLoading(false);
     }
-  }, [projectId, assetId]);
+  }, [projectId, assetId, versionId]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
   useEffect(() => {
-    if (tab !== 'preview' || !projectId || !assetId) {
+    if (tab !== 'preview' || !asset || !projectId || !assetId) {
       return;
     }
     let cancelled = false;
@@ -106,10 +124,10 @@ export function AssetDetailPage(): ReactNode {
     return () => {
       cancelled = true;
     };
-  }, [tab, projectId, assetId, offset, versionId, asset?.activeVersion?.version.id]);
+  }, [tab, projectId, assetId, offset, versionId, asset]);
 
   useEffect(() => {
-    if (tab !== 'rejects' || !projectId || !assetId) {
+    if (tab !== 'rejects' || !asset || !projectId || !assetId) {
       return;
     }
     let cancelled = false;
@@ -133,10 +151,17 @@ export function AssetDetailPage(): ReactNode {
     return () => {
       cancelled = true;
     };
-  }, [tab, projectId, assetId, rejectOffset, versionId]);
+  }, [tab, projectId, assetId, rejectOffset, versionId, asset]);
 
-  const activeVersion = asset?.activeVersion ?? null;
-  const fields = asset?.fields ?? [];
+  const activeVersion = versionId ? pinned : asset?.activeVersion ?? null;
+  const historical=Boolean(versionId && versionId!==asset?.activeVersionId);
+  const fields:AssetField[] = historical && activeVersion ? activeVersion.mappings.map(m=>({
+    id:m.fieldId,assetId:assetId!,stableKey:m.stableKey,ordinal:m.sourceOrdinal,name:m.sourceColumn,logicalType:'unknown',confirmedType:null,nullable:true,evidence:null
+  })) : asset?.fields ?? [];
+  const coverage=activeVersion?.version.coverage;
+  const safeRow=preview?.items.find(r=>r.recordNumber===rowN);
+  const part=activeVersion?.parts.find(p=>p.ordinal===safeRow?.partOrdinal);
+  const study=(tab:'data'|'analysis',r?:number)=>studyUrl({project:projectId,asset:assetId,version:activeVersion?.version.id,tab})+(r?'&row='+r:'');
   const profileEntries = useMemo(
     () => Object.entries(activeVersion?.profile ?? {}),
     [activeVersion]
@@ -187,29 +212,33 @@ export function AssetDetailPage(): ReactNode {
             {asset.name}
           </h1>
           <div className="asset-meta-row">
-            {completenessBadge(asset.completeness)}
+            {completenessBadge(!coverage||coverage.declaredParts===null?'unknown':coverage.missingParts>0?'incomplete':'complete')}
             <span className="meta-item">数据源：{asset.sourceName}</span>
-            <span className="meta-item">{asset.recordCount.toLocaleString('zh-CN')} 行</span>
-            <span className="meta-item">{asset.fieldCount} 个字段</span>
+            <span className="meta-item">{(coverage?.scannedRows??0).toLocaleString('zh-CN')} 行</span>
+            <span className="meta-item">{fields.length} 个字段</span>
             <span className="meta-item">版本 {activeVersion?.version.versionNumber ?? '—'}</span>
-            {asset.rejectedCount > 0 ? (
-              <Badge tone="warning">{asset.rejectedCount} 行解析拒绝</Badge>
+            {(coverage?.rejectedRows??0) > 0 ? (
+              <Badge tone="warning">{(coverage?.rejectedRows??0)} 行解析拒绝</Badge>
             ) : null}
           </div>
           {asset.description ? <p className="page-description">{asset.description}</p> : null}
         </div>
         {currentProject?.id === projectId && currentProject?.status === 'active' && <div className="page-actions">
-          <Link data-testid="p05-asset-entry" className="btn btn-secondary btn-md" to={`/projects/${projectId}/assets/statistics?asset=${encodeURIComponent(asset.id)}`}>统计这张表</Link>
+          {activeVersion&&<a data-testid="r3-pro-study" className="btn btn-secondary btn-md" href={study('data',safeRow?.recordNumber)}>在学习版查看{safeRow?'这条记录':'这版表格'}</a>}
+          {activeVersion&&<a className="btn btn-secondary btn-md" href={study('analysis')}>在学习版分析此版本</a>}
+          {!historical&&<><Link data-testid="p05-asset-entry" className="btn btn-secondary btn-md" to={`/projects/${projectId}/assets/statistics?asset=${encodeURIComponent(asset.id)}`}>统计这张表</Link>
           <Link data-testid="p02-asset-entry" className="btn btn-secondary btn-md" to={`/projects/${projectId}/assets/${assetId}/check`}>检查这张表</Link>
           <Link className="btn btn-secondary btn-md" to={`/projects/${projectId}/assets/import`}>
             <span className="btn-icon">
               <Icon name="upload" size={15} />
             </span>
             <span>继续导入</span>
-          </Link>
+          </Link></>}
         </div>}
       </header>
 
+      {historical&&<Alert tone="warning" title={'历史快照 · v'+activeVersion?.version.versionNumber}>此处只显示固定版本的行、分片和字段映射，不会改写当前版本。 <Link to={'/projects/'+projectId+'/assets/'+assetId}>查看当前版本</Link></Alert>}
+      {rowN>0&&preview&&<section className="panel" data-testid="r3-source-row">{safeRow&&part?<><strong>已定位记录 #{safeRow.recordNumber}</strong><p>{part.sourceName}{part.sheetName?' · '+part.sheetName:''} · 分片 {part.ordinal+1} · 原始第 {safeRow.sourceRow} 行</p></>:<p>此页没有指定记录；没有用其他记录替代。</p>}</section>}
       {currentProject?.status === 'archived' ? (
         <Alert tone="warning" title="项目已归档">
           当前资产只读查看。
@@ -229,8 +258,8 @@ export function AssetDetailPage(): ReactNode {
             data-testid={`asset-tab-${item.key}`}
           >
             {item.label}
-            {item.key === 'rejects' && asset.rejectedCount > 0 ? (
-              <span className="tab-count">{asset.rejectedCount}</span>
+            {item.key === 'rejects' && (coverage?.rejectedRows??0) > 0 ? (
+              <span className="tab-count">{(coverage?.rejectedRows??0)}</span>
             ) : null}
           </button>
         ))}
@@ -268,7 +297,7 @@ export function AssetDetailPage(): ReactNode {
                   </thead>
                   <tbody>
                     {preview.items.map((row) => (
-                      <tr key={row.recordNumber}>
+                      <tr key={row.recordNumber} aria-current={row.recordNumber===rowN?'true':undefined}>
                         <th scope="row" className="sticky-col mono">{row.recordNumber}</th>
                         <td className="muted mono">{row.partOrdinal + 1}</td>
                         <td className="muted mono">{row.sourceRow}</td>
@@ -357,7 +386,7 @@ export function AssetDetailPage(): ReactNode {
                         <Badge tone="info">{ASSET_TYPE_LABELS[field.logicalType]}</Badge>
                         {field.confirmedType ? <Badge tone="success">已确认</Badge> : null}
                       </td>
-                      <td>{field.nullable ? '是' : '否'}</td>
+                      <td>{historical?'未封存':field.nullable ? '是' : '否'}</td>
                       <td className="num mono">{profile?.nullCount ?? '—'}</td>
                       <td className="num mono">{profile?.placeholderCount ?? '—'}</td>
                       <td className="num mono">{profile?.rejectedCount ?? '—'}</td>
@@ -586,7 +615,7 @@ export function AssetDetailPage(): ReactNode {
                           size="sm"
                           variant="ghost"
                           onClick={() => {
-                            setVersionId(version.id);
+                            onVersion(version.id);
                             setRejectOffset(0);
                             setOffset(0);
                             setTab('preview');

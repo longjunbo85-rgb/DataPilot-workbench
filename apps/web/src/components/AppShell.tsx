@@ -1,3 +1,4 @@
+import {ProjectRail,ToolRail} from './ProjectRail'
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AiPanel } from './AiPanel';
@@ -155,7 +156,7 @@ export function AppShell({ children }: { children: ReactNode }): ReactNode {
 
           <div className="workspace-column" inert={!!overlay}>
             <main id="main-content" ref={mainRef} key={currentProjectId ?? 'workspace'} className="workspace-scroll" tabIndex={-1}>
-              <KnowledgeSearchMemory>{children}</KnowledgeSearchMemory>
+              <KnowledgeSearchMemory>{!currentProjectId && mode==="professional" && <ToolRail/>}{currentProjectId && mode==='professional' && <ProjectRail key={routeKey} pid={currentProjectId}/>}{children}</KnowledgeSearchMemory>
             </main>
             <BottomPanel open={bottomOpen} onToggle={() => setBottomOpen((value) => !value)} />
           </div>
@@ -178,3 +179,5 @@ export function AppShell({ children }: { children: ReactNode }): ReactNode {
     </>
   );
 }
+
+

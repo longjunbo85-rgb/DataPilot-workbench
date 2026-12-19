@@ -1,11 +1,15 @@
-# DataPilot · Local data verification workbench
+# DataPilot Studio · Local data verification workbench
 
-[中文](README.md) · [Quick start](docs/quickstart.en.md) · [Three examples](docs/examples.en.md) · [Feedback and contribution](CONTRIBUTING.md) · [Report an ordinary issue](https://github.com/longjunbo85-rgb/DataPilot-workbench/issues)
+[中文](README.md) · [Quick start](docs/quickstart.en.md) · [Earlier synthetic examples](docs/examples.en.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-[Download current main source (includes the command examples; this archive can change)](https://github.com/longjunbo85-rgb/DataPilot-workbench/archive/refs/heads/main.zip)
+**V5 round 3 (R3) source preview candidate.** This is neither a stable 1.0 release nor a distributable installer. The internal application identifier is 1.0.0-rc.1; the SQLite schema is v23.
 
-**V4 / 1.0.0-rc.1: public source preview. No stable release or installer.** [Initial public snapshot (760c529)](https://github.com/longjunbo85-rgb/DataPilot-workbench/tree/760c529495d926ecb55a176a6f48ec20b46378b2) · [Download the initial source ZIP](https://codeload.github.com/longjunbo85-rgb/DataPilot-workbench/zip/760c529495d926ecb55a176a6f48ec20b46378b2) (use the current checkout for the command examples linked here). Trace a spreadsheet result to the exact row and reporting rule. Use synthetic data to try one-table inspection, two-table reconciliation, monthly append, no-code statistics, or independent verification of contract totals. Professional mode retains saved SQL drafts, knowledge and metric evidence, and the bundled synthetic A07/A08 cases.
+- **Learning mode:** preview and import CSV/XLSX files, inspect rows and groups, and cite versioned evidence in notes, workflow diagrams and reports.
+- **Professional mode:** switch without losing the project or asset version. Continue to import, clean, write SQL, verify metrics and sign off in synthetic A07/A08 exercises. A learning note is not a professional sign-off.
+- Published reports retain the original evidence version. The fictional classroom example A1 starts with 48 observations and 12 students (mean 79.94). Appending example A2 changes the new mean to 80.35, not the old report.
 
-This candidate contains source, locked dependency references, documentation and synthetic examples. It does not ship Node.js, cached dependencies, an installer, prior workspaces, or real business data. Run on your own computer over loopback. This is not a public server or a formally accepted 1.0 release. No model or credential is needed for the examples. See [scope](docs/scope.md), [security](SECURITY.md), [changes](CHANGELOG.md).
+Only source, dependency references, necessary tests and synthetic examples are included. No Windows build, compiled outputs, workspaces, real data or credentials are included. Use a new local directory and bind to loopback; do not point this preview at a production database. No model or key is needed for the examples.
 
-The project-owned source is licensed under the [MIT License](LICENSE), copyright (c) 2026 longjunbo85-rgb. Third-party components retain their own terms; see [third-party notices](THIRD-PARTY-NOTICES.md). Only the source preview is public. This is not a compiled distribution, Windows installer, or claim that external CI has run.
+[Build and test](docs/quickstart.en.md) · [New R3 examples](examples/r3-delivery/样例读我.md) · [Previous public snapshot](https://github.com/longjunbo85-rgb/DataPilot-workbench/tree/2c5d9d1a2af963bee4770772231c3660d0a25f09)
+
+Project-owned source: [MIT License](LICENSE), copyright (c) 2026 longjunbo85-rgb. Third-party parts have their own [notices](THIRD-PARTY-NOTICES.md).

@@ -1,0 +1,35 @@
+{
+  "inputRows": 8,
+  "invalidDateRows": [
+    3
+  ],
+  "placeholderAmountRows": [
+    4
+  ],
+  "negativeAmountRows": [
+    5
+  ],
+  "invalidQtyRows": [
+    6
+  ],
+  "invalidEmailRows": [
+    7
+  ],
+  "nullEmailRows": [
+    8
+  ],
+  "exactDuplicateRow": 2,
+  "conflictingKeyRows": [
+    3,
+    4
+  ],
+  "keyNotUniqueRows": [
+    2,
+    4
+  ],
+  "issueCount": 11,
+  "blockingCount": 6,
+  "uniqueRowsAfterDedup": 7,
+  "leadingZeroCode": "001",
+  "note": "独立预期由生成脚本直接按原始行号计算，不经过被测规则引擎"
+}

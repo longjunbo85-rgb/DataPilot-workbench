@@ -13,6 +13,7 @@ import {unsupportedMaterials} from '../lib/localMaterialsBackup';
 import { apiGet, toApiClientError } from '../lib/api';
 import { knowledgeTabs, knowledgeTab, knowledgeQuery } from '../lib/navigation';
 import { navigateTabs } from '../lib/tabNavigation';
+import { StudioReviewCandidates } from './StudioReviewCandidates';
 import { KnowledgeDictionary } from './KnowledgeDictionary';
 import { KnowledgeRelations } from './KnowledgeRelations';
 import { KnowledgeLineage } from './KnowledgeLineage';
@@ -159,6 +160,7 @@ function KnowledgeWorkspace({ projectId, projectName, mode, archived }:
           disabled={browsing || loading || !snapshot || !!error}>导出审阅快照</Button>
       </div>}
     </header>
+    {!archived&&mode==='professional'&&<StudioReviewCandidates key={projectId} projectId={projectId}/>}
     <div ref={headerRef} hidden={lightLanding} role="tablist" className="tabs" aria-label="知识与关联" onKeyDown={navigateTabs}>
       {tabs.map((label, i) => <button key={label} id={'kd-tab-' + i} role="tab" aria-selected={tab === i}
         tabIndex={i === tab ? 0 : -1} className={'tab' + (tab === i ? ' is-active' : '')}

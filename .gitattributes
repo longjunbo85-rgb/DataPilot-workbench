@@ -1,0 +1,3 @@
+# Keep the reviewed source bytes, not platform-specific Git line endings.
+# SQLite migrations, sealed fixtures, and SOURCE-SHA256SUMS are byte-sensitive.
+* -text

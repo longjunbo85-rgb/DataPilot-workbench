@@ -61,7 +61,7 @@ export function ProjectSettingsPage(): ReactNode {
           icon="projects"
           title="没有可设置的项目"
           action={
-            <Link to="/" className="btn btn-secondary btn-md">
+            <Link to="/professional" className="btn btn-secondary btn-md">
               返回项目列表
             </Link>
           }
@@ -103,7 +103,7 @@ export function ProjectSettingsPage(): ReactNode {
       await setProjectStatus(project.id, isArchived ? 'active' : 'archived', project.revision);
       setConfirmOpen(false);
       if (!isArchived) {
-        navigate('/');
+        navigate('/professional');
       }
     } catch (error) {
       setStatusError(toApiClientError(error));

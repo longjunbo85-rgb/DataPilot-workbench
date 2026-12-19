@@ -1,0 +1,10 @@
+biz_key,code,date,amount,qty,email
+K1,001,2026-06-01,10.00,1,a@example.test
+K1,001,2026-06-01,10.00,1,a@example.test
+K2,001,2026-02-30,10.00,1,a@example.test
+K2,001,2026-06-01,未知,1,a@example.test
+K3,001,2026-06-01,-1.00,1,a@example.test
+K4,001,2026-06-01,10.00,abc,a@example.test
+K5,001,2026-06-01,10.00,1,x
+K6,001,2026-06-01,10.00,1,NULL
+K7,001,2026-06-01,10.00

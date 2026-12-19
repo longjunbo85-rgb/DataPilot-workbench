@@ -1,3 +1,4 @@
+import {fromPro,rememberMode} from '../studio/r3-shell/routes';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { activeFeature, helpHref } from '../lib/navigation';
 import { Link, useLocation } from 'react-router-dom';
@@ -18,7 +19,16 @@ interface TopBarProps {
 function BrandMark(): ReactNode {
   return (
     <span className="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16" textAnchor="middle" fill="currentColor" fontSize="10" fontWeight="700">DP</text></svg>
+      <svg viewBox="0 0 24 24" fill="none">
+        <path
+          d="M7 7.6h5.6a3.9 3.9 0 1 1 0 7.8H9.4"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+        />
+        <circle cx="7" cy="7.6" r="1.9" fill="currentColor" />
+        <circle cx="9.4" cy="15.4" r="1.9" fill="currentColor" />
+      </svg>
     </span>
   );
 }
@@ -36,8 +46,8 @@ export function TopBar({
   const help = helpHref(activeFeature(pathname, search));
   const firstSwitch = useRef(true);
   const [notify, setNotify] = useState(false);
-  const name = mode === 'professional' ? '专业' : '轻量';
-  const next = mode === 'professional' ? '轻量' : '专业';
+  const name = mode === 'professional' ? '完整导航' : '精简导航';
+  const next = mode === 'professional' ? '精简导航' : '完整导航';
   useEffect(() => {
     if (!notify) return;
     const timer = window.setTimeout(() => setNotify(false), 3000);
@@ -64,7 +74,8 @@ export function TopBar({
         <Icon name="menu" size={18} />
       </button>
 
-      <Link to="/" className="brand" aria-label="数智清源 DataPilot 工作台首页">
+      <a className="studio-return" href={fromPro(pathname,search)} onClick={()=>rememberMode("study")} title="在本标签页切换并保留当前对象"><Icon name="layers" size={17}/><span>学习</span></a>
+      <Link to="/professional" className="brand" aria-label="数智清源 DataPilot 工作台首页">
         <BrandMark />
         <span className="brand-text">
           <span className="brand-name">DataPilot</span>
@@ -88,12 +99,12 @@ export function TopBar({
             )) event.preventDefault();
           }}
           onClick={switchMode}
-          title={'切换到' + next + '模式'}
-          aria-label={'切换到' + next + '模式'}
+          title={'切换到' + next}
+          aria-label={'切换到' + next}
           data-testid="mode-toggle"
         >
           <Icon name={mode === 'professional' ? 'code' : 'layers'} size={15} />
-          <span>{name}<span className="mode-suffix">模式</span></span>
+          <span>{name}</span>
         </button>
         <a className="topbar-action topbar-help" href={help} target="_blank" rel="noopener"
           aria-label="使用说明（新标签页）" title="使用说明（新标签页）">
@@ -125,8 +136,9 @@ export function TopBar({
         </button>
       </div>
       <div role="status" aria-atomic="true" className="mode-notice">
-        {notify && '已进入' + name + '模式，可随时切回，当前内容已保留'}
+        {notify && '已进入' + name + '，当前项目和输入已保留'}
       </div>
     </header>
   );
 }
+

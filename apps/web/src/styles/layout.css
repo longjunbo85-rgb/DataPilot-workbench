@@ -974,7 +974,7 @@
     max-height: 148px;
     margin: auto -10px 0;
     pointer-events: none;
-    background: linear-gradient(150deg, transparent 45%, rgba(104,236,218,.075));
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 230 144%22 fill=%22none%22 stroke=%22%2368ecda%22 stroke-width=%22.75%22 stroke-opacity=%22.21%22%3E%3Cpath d=%22M-31 50C30 -30 88 123 154 54 S224 7 280 55%22/%3E%3Cpath d=%22M-31 54C30 -25 88 127 154 54 S224 13 280 59%22/%3E%3Cpath d=%22M-31 58C30 -20 88 130 154 55 S224 18 280 63%22/%3E%3Cpath d=%22M-31 62C30 -15 88 134 154 55 S224 24 280 67%22/%3E%3Cpath d=%22M-31 66C30 -10 88 137 154 56 S224 30 280 71%22/%3E%3Cpath d=%22M-31 70C30 -5 88 141 154 56 S224 35 280 75%22/%3E%3Cpath d=%22M-31 73C30 0 88 144 154 56 S224 41 280 78%22/%3E%3Cpath d=%22M-31 77C30 5 88 148 154 57 S224 47 280 82%22/%3E%3Cpath d=%22M-31 81C30 11 88 151 154 57 S224 52 280 86%22/%3E%3Cpath d=%22M-31 85C30 16 88 155 154 58 S224 58 280 90%22/%3E%3Cpath d=%22M-31 89C30 21 88 158 154 58 S224 64 280 94%22/%3E%3Cpath d=%22M-31 93C30 26 88 162 154 58 S224 69 280 98%22/%3E%3Cpath d=%22M-31 97C30 31 88 165 154 59 S224 75 280 102%22/%3E%3Cpath d=%22M-31 101C30 36 88 169 154 59 S224 81 280 106%22/%3E%3Cpath d=%22M-31 105C30 41 88 172 154 59 S224 86 280 110%22/%3E%3C/svg%3E") center bottom/100% auto no-repeat;
     mask-image: linear-gradient(to bottom,transparent,black 22%,black 80%,transparent);
   }
 }

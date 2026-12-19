@@ -463,6 +463,18 @@ export class AssetService {
     };
   }
 
+  /** Read sealed metadata using the same project + asset ownership checks as row preview. */
+  readVersionMetadata(projectId: string, assetId: string, versionId: string): AssetVersionDetail {
+    this.project(projectId);
+    const selected = versionId && this.resolveVersion(projectId, assetId, versionId);
+    const asset = this.repo.findAsset(projectId,assetId);
+    if(asset && this.repo.findDataSource(projectId,asset.source_id)?.status!=='enabled')throw new AppError(403,'FORBIDDEN','此来源已停用，不能读取固定版本元数据。');
+    if (!selected || !['sealed', 'archived'].includes(selected.version.status)) {
+      throw new AppError(404, 'ASSET_VERSION_NOT_FOUND', '未找到属于此项目和资产的已封存版本。');
+    }
+    return this.versionDetail(selected.version);
+  }
+
   private versionDetail(version: AssetVersionSummary): AssetVersionDetail {
     const stored = this.repo.versionProfile(version.id);
     return {
@@ -1181,7 +1193,10 @@ export class AssetService {
         if (files.length === 0) {
           throw new AppError(400, 'INGEST_FILE_INVALID', `分组 ${group.tableName} 没有有效文件`);
         }
+        const r3Ordered = typeof (JSON.parse(plan!.request) as Record<string, unknown>).r3Signature === 'string';
         const ordered = [...files].sort((left, right) => {
+          // Studio confirms part order explicitly; historical native groups keep shard ordering.
+          if (r3Ordered) return group.fileIds.indexOf(left.id) - group.fileIds.indexOf(right.id);
           const leftShard = shardNumberFor(left.name) ?? Number.MAX_SAFE_INTEGER;
           const rightShard = shardNumberFor(right.name) ?? Number.MAX_SAFE_INTEGER;
           return leftShard !== rightShard ? leftShard - rightShard : left.name.localeCompare(right.name);
@@ -1379,7 +1394,7 @@ export class AssetService {
               sourceColumn,
               sourceOrdinal: indexInHeader >= 0 ? indexInHeader : 0,
               // inferredType 是此次样本推断值；追加版本实际使用的可能是先前人工确认的类型。
-              typeProfile: { evidence: field.evidence, inferredType: field.logicalType, sealedType: sealed.logicalType }
+              typeProfile: { evidence: field.evidence, inferredType: field.logicalType, sealedType: sealed.logicalType, ...(r3Ordered ? {r3Title:sealed.name} : {}) }
             };
           })
         });

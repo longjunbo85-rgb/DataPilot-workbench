@@ -141,17 +141,17 @@ export function HomePage(): ReactNode {
   return (
     <div className="page project-hub">
       {mode === 'professional' ? (
-        <header className="page-header">
+        <><header className="page-header pro-head">
           <div>
             <p className="eyebrow">工作区 / 项目</p>
             {candidate}
-            <h1>项目</h1>
+            <h1>项目工作台</h1>
             <p className="page-description">
-              要检查自己的表格，先选择或新建项目，一张表即可开始。多表核对实验室是独立的回款示例，无需文件，结果不写入项目。
+              打开项目，继续处理数据、查询和工作流。
             </p>
           </div>
           <div className="page-actions">
-            <a className="btn btn-secondary btn-md" href="/ledger.html"><Icon name="chart" size={15} />多表核对实验室</a>
+            
             <Button
               variant="primary"
               icon={<Icon name="plus" size={15} />}
@@ -160,11 +160,9 @@ export function HomePage(): ReactNode {
             >
               新建项目
             </Button>
-            <Link className="btn btn-secondary btn-md" to="/connector-lab"><Icon name="database" size={15}/>连接预演</Link>
-            <Link className="btn btn-secondary btn-md" to="/training/a07"><Icon name="layers" size={15}/>A07 科研实训</Link>
-            <Link className="btn btn-secondary btn-md" to="/engineering/a08"><Icon name="layers" size={15}/>A08 工程验收</Link>
-          </div>
-        </header>
+            </div></header><nav className="launch-grid"><a href="/ledger.html"><Icon name="chart" />多表核对实验室<small>追踪回款明细与合同差异</small></a><Link to="/connector-lab"><Icon name="database" size={15}/>连接预演<small>检查只读数据源配置</small></Link>
+            <Link className="btn btn-secondary btn-md" to="/training/a07"><Icon name="layers" size={15}/>科研实训<small>A07 · 清洗与独立复算</small></Link>
+            <Link className="btn btn-secondary btn-md" to="/engineering/a08"><Icon name="layers" size={15}/>工程验收<small>A08 · 分片任务与回执</small></Link></nav></>
       ) : (
         <header className="home-welcome">
           <div className="home-welcome-main">
@@ -382,3 +380,4 @@ export function HomePage(): ReactNode {
     </div>
   );
 }
+

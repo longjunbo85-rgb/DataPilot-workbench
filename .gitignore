@@ -21,3 +21,9 @@ config/datapilot.json
 .npmrc
 test-results/
 playwright-report/
+# Isolated public preview artifacts
+workspace/
+demo-runs/
+local-workspace/
+*.log
+*.tsbuildinfo
